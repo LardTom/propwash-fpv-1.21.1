@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": {
+    "particle": "mobdefense:block/part/accessory/dispenser_mount"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        45,
+        0
+      ],
+      "translation": [
+        0.8974,
+        0.8943,
+        1.6566
+      ],
+      "scale": [
+        0.3173,
+        0.3173,
+        0.3173
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        10,
+        45,
+        0
+      ],
+      "translation": [
+        2.4226,
+        4.6071,
+        2.6907
+      ],
+      "scale": [
+        0.457,
+        0.457,
+        0.457
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        16.625,
+        4
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "gui": {
+      "rotation": [
+        10,
+        210,
+        0
+      ],
+      "translation": [
+        -2.7887,
+        5.8165,
+        -3.8791
+      ],
+      "scale": [
+        1.3943,
+        1.3943,
+        1.3943
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2.2715,
+        2.5064
+      ],
+      "scale": [
+        0.6266,
+        0.6266,
+        0.6266
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        5.4375,
+        -6
+      ],
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ]
+    }
+  }
+}

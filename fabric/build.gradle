@@ -1,0 +1,212 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.fabricmc.fabric-loom-remap'
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = uri('https://api.modrinth.com/maven')
+            }
+        }
+        filter {
+            includeGroup('maven.modrinth')
+        }
+    }
+}
+
+// Testläufe mit Sodium, Iris und Mod Menu (Backport-Plan F8, Phase 7): nur mit -PpropwashSodium, -PpropwashIris,
+// -PpropwashModMenu=true, nie im Jar; Mod Menu sonst nur zum Übersetzen von ModMenuCompat
+def propwashIris = project.findProperty('propwashIris') == 'true'
+def propwashSodium = propwashIris || project.findProperty('propwashSodium') == 'true'
+def propwashModMenu = project.findProperty('propwashModMenu') == 'true'
+// Diagnose für Kompatibilitäts-Läufe: -PpropwashMixinDiag=true macht Mixin-Fehler nicht tödlich (mixin.env.ignoreRequired),
+// damit ein Lauf alle Konflikte mit Sodium oder Iris im Log zeigt; nie für normale Testläufe
+def propwashMixinDiag = project.findProperty('propwashMixinDiag') == 'true'
+
+dependencies {
+    minecraft("com.mojang:minecraft:${minecraft_version}")
+    mappings(loom.officialMojangMappings())
+    modImplementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
+    devtestCompileOnly('org.jspecify:jspecify:1.0.0')
+    modCompileOnly("maven.modrinth:modmenu:${modmenu_test_version}")
+    if (propwashModMenu) {
+        modRuntimeOnly("maven.modrinth:modmenu:${modmenu_test_version}")
+    }
+    if (propwashSodium) {
+        modRuntimeOnly("maven.modrinth:sodium:${propwashIris ? sodium_iris_test_version : sodium_test_version}-fabric")
+    }
+    if (propwashIris) {
+        modRuntimeOnly("maven.modrinth:iris:${iris_test_version_fabric}")
+    }
+}
+
+sourceSets {
+    devtestMod {
+        resources.srcDir project(':common').file('src/devtestMod/resources')
+    }
+    devtest {
+        runtimeClasspath += sourceSets.devtestMod.output
+    }
+}
+
+loom {
+    mixin {
+        useLegacyMixinAp = true
+        add(sourceSets.main, "${mod_id}.refmap.json")
+    }
+    def aw = project(':common').file("src/port/resources/${mod_id}.accesswidener")
+    if (aw.exists()) {
+        accessWidenerPath.set(aw)
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.devtest
+        }
+        "${mod_id}_devtest" {
+            sourceSet sourceSets.devtestMod
+        }
+    }
+    runs {
+        client {
+            client()
+            setConfigName('Fabric Client')
+            ideConfigGenerated(true)
+            runDir(rootProject.propwashRunDirs.client)
+        }
+        server {
+            server()
+            setConfigName('Fabric Server')
+            ideConfigGenerated(true)
+            runDir(rootProject.propwashRunDirs.server)
+        }
+        clientSelftest {
+            client()
+            source(sourceSets.devtest)
+            setConfigName('Fabric Client Selftest')
+            ideConfigGenerated(true)
+            runDir(rootProject.propwashRunDirs.selftest)
+            property('propwash.selftest', 'true')
+            rootProject.propwashSelftestProperties.each { key, value -> property(key, value) }
+            rootProject.propwashTestWindowProperties.each { key, value -> property(key, value) }
+        }
+        clientSmoke {
+            client()
+            source(sourceSets.devtest)
+            setConfigName('Fabric Client Smoke')
+            ideConfigGenerated(true)
+            runDir(rootProject.propwashRunDirs.smoke)
+            property('propwash.smoketest', 'true')
+            rootProject.propwashTestWindowProperties.each { key, value -> property(key, value) }
+        }
+        serverSmoke {
+            server()
+            source(sourceSets.devtest)
+            setConfigName('Fabric Server Smoke')
+            ideConfigGenerated(true)
+            runDir(rootProject.propwashRunDirs.serverSmoke)
+            property('propwash.serversmoke', 'true')
+        }
+    }
+}
+
+loom.runs.configureEach { run ->
+    if (propwashMixinDiag) {
+        run.property('mixin.env.ignoreRequired', 'true')
+    }
+}
+
+tasks.matching { it.name in ['runClient', 'runServer', 'runClientSelftest', 'runClientSmoke'] }.configureEach {
+    dependsOn(rootProject.tasks.named('prepareRuns'))
+}
+tasks.matching { it.name == 'runServerSmoke' }.configureEach {
+    dependsOn(rootProject.tasks.named('prepareServerSmoke'))
+}
+
+tasks.matching { it.name in ['runClientSelftest', 'runClientSmoke', 'runServerSmoke'] }.configureEach {
+    doFirst {
+        sourceSets.devtest.output.resourcesDir.mkdirs()
+        sourceSets.devtestMod.output.classesDirs.each { it.mkdirs() }
+    }
+}
+
+rootProject.propwashResultCheck(project, 'Fabric')
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements', 'includeInternal', 'modCompileClasspath'].each { variant ->
+    configurations.named(variant) {
+        attributes {
+            attribute(loaderAttribute, 'fabric')
+        }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+        configurations.named(variant) {
+            attributes {
+                attribute(loaderAttribute, 'fabric')
+            }
+        }
+    }
+}
+
+processResources {
+    inputs.property('mixinRefmapConfigs', '*.mixins.json')
+    filesMatching('*.mixins.json') {
+        filter { line -> line.contains('"package"') ? line + '\n  "refmap": "' + mod_id + '.refmap.json",' : line }
+    }
+}
+
+def checkReleaseJarMixins = tasks.register('checkReleaseJarMixins') {
+    group = 'verification'
+    description = 'Prüft das Release-Jar: jede Mixin-Konfiguration aus fabric.mod.json liegt im Jar, hat ihre Refmap, alle Mixin-Klassen sind da.'
+    def jarFile = tasks.named('remapJar').flatMap { it.archiveFile }
+    inputs.file(jarFile)
+    doLast {
+        def problems = []
+        new java.util.zip.ZipFile(jarFile.get().asFile).withCloseable { zip ->
+            def slurper = new groovy.json.JsonSlurper()
+            def mod = slurper.parse(zip.getInputStream(zip.getEntry('fabric.mod.json')), 'UTF-8')
+            mod.mixins.collect { it instanceof Map ? it.config : it }.each { String name ->
+                def entry = zip.getEntry(name)
+                if (entry == null) {
+                    problems << "${name} fehlt"
+                    return
+                }
+                def config = slurper.parse(zip.getInputStream(entry), 'UTF-8')
+                if (!config.refmap || zip.getEntry(config.refmap.toString()) == null) {
+                    problems << "${name} ohne Refmap"
+                }
+                ((config.mixins ?: []) + (config.client ?: []) + (config.server ?: [])).each { String mixin ->
+                    String path = "${config.package}.${mixin}".replace('.', '/') + '.class'
+                    def classEntry = zip.getEntry(path)
+                    if (classEntry == null) {
+                        problems << "${name}: ${mixin} fehlt"
+                        return
+                    }
+                    String bytes = new String(zip.getInputStream(classEntry).bytes, 'ISO-8859-1')
+                    (bytes =~ /classValue=(net\/minecraft\/[A-Za-z0-9_\/$]+)/).each { match ->
+                        if (!(match[1] =~ /\/class_\d+/)) {
+                            logger.warn("Release-Jar: ${mixin} nutzt classValue=${match[1]} – Mojang-Name, wird in Produktion nicht gefunden")
+                        }
+                    }
+                }
+            }
+        }
+        if (!problems.isEmpty()) {
+            throw new GradleException("Release-Jar: ${problems.join('; ')}")
+        }
+        logger.lifecycle("Release-Jar: alle Mixin-Konfigurationen mit Refmap und Klassen")
+    }
+}
+tasks.named('check') {
+    dependsOn(checkReleaseJarMixins)
+}
+
+if (project.hasProperty('propwashProd')) {
+    apply from: 'prodtest.gradle'
+}

@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_motor",
+  "key": {
+    "L": {
+      "item": "propwash:copper_coil"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "LNL",
+    "NRN"
+  ],
+  "result": {
+    "id": "propwash:m1404_4600",
+    "count": 2
+  }
+}

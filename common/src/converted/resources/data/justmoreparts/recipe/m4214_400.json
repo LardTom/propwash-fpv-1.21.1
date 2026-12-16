@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_motor",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "minecraft:copper_block"
+    },
+    "L": {
+      "item": "propwash:copper_coil"
+    },
+    "K": {
+      "item": "minecraft:redstone"
+    },
+    "O": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "pattern": [
+    "IBI",
+    "LKL",
+    "IOI"
+  ],
+  "result": {
+    "id": "justmoreparts:m4214_400",
+    "count": 1
+  }
+}

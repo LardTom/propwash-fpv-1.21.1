@@ -1,0 +1,125 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "justmoreparts:b1s_250_hv",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b1s_380_hv",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b1s_450_hv",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b1s_550_hv",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b1s_750_hv",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b2s_300_hv",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b2s_450_hv",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b2s_650",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b3s_450",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b3s_650",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b4s_1100",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b4s_1500",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b4s_1800",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b4s_450",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b4s_850",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b6s_1500",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b6s_1800",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b6s_2200",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b6s_3000_lion",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b6s_3000_ss",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b6s_4500_lion",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b6s_5000",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b6s_550",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b6s_750",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b6s_8400_lion",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b6s_850",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b8s_2200",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b8s_4500_lion",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b8s_5000",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:b8s_5000_ss",
+      "required": false
+    }
+  ]
+}

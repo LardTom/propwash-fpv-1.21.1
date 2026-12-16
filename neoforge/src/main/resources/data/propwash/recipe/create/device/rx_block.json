@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "propwash:circuit_board"
+    },
+    "K": {
+      "tag": "c:plates/copper"
+    },
+    "R": {
+      "item": "create:redstone_link"
+    }
+  },
+  "pattern": [
+    " R ",
+    "KCK"
+  ],
+  "result": {
+    "id": "propwash:rx_block"
+  },
+  "show_notification": false
+}

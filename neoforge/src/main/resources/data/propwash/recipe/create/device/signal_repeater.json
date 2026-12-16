@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "propwash:circuit_board"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "K": {
+      "item": "propwash:copper_coil"
+    },
+    "L": {
+      "item": "minecraft:lightning_rod"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    }
+  },
+  "pattern": [
+    " L ",
+    "KCK",
+    " T ",
+    " I "
+  ],
+  "result": {
+    "id": "propwash:signal_repeater",
+    "count": 3
+  },
+  "show_notification": false
+}

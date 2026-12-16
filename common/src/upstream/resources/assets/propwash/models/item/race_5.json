@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": {
+    "particle": "propwash:item/part/frame/race_5"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.3805,
+        0.2996
+      ],
+      "scale": [
+        0.2316,
+        0.2316,
+        0.2316
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        10,
+        45,
+        0
+      ],
+      "translation": [
+        1.13,
+        2.9435,
+        1.0848
+      ],
+      "scale": [
+        0.2977,
+        0.2977,
+        0.2977
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        12.6782,
+        0
+      ],
+      "scale": [
+        0.3678,
+        0.3678,
+        0.3678
+      ]
+    },
+    "gui": {
+      "rotation": [
+        52,
+        200,
+        0
+      ],
+      "translation": [
+        0,
+        -0.2957,
+        -0.3785
+      ],
+      "scale": [
+        0.5489,
+        0.5489,
+        0.5489
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        -0.2816,
+        0
+      ],
+      "scale": [
+        0.3218,
+        0.3218,
+        0.3218
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        -90,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -1.1072
+      ],
+      "scale": [
+        0.8096,
+        0.8096,
+        0.8096
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "head"
+        ],
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "propwash:item/goggles_creative_worn"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "propwash:item/combo_goggles/lens_worn"
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "propwash:item/combo_goggles/goggles_creative"
+    }
+  }
+}

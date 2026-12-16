@@ -1,0 +1,93 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "justmoreparts:cw_25_duct",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:cw_35_duct",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:deadcat_5",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:fs_5_bash",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:fs_5_squashed",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:hframe_5",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:lr_4_x",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:lr_6_x",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:lr_7_deadcat",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:lr_8_x",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:race_5_stretched",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:tp_25_x",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:tp_2_x",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:tp_35_stretched",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:tp_3_x",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:whoop_65_lite",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:whoop_75_duct",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:whoop_85_duct",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:xclass_10",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:xclass_12",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:xclass_13",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:xclass_13_h",
+      "required": false
+    }
+  ]
+}

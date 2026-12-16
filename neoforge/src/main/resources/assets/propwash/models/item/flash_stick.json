@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "propwash:item/flash_stick",
+    "layer1": "propwash:item/flash_stick_led",
+    "layer2": "propwash:item/flash_stick_stripe_0",
+    "layer3": "propwash:item/flash_stick_stripe_1",
+    "layer4": "propwash:item/flash_stick_stripe_2"
+  }
+}

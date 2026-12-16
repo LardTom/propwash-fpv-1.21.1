@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_prop",
+  "key": {
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "pattern": [
+    "K K",
+    " G ",
+    " K "
+  ],
+  "result": {
+    "id": "propwash:p51_29_3b",
+    "count": 4
+  }
+}

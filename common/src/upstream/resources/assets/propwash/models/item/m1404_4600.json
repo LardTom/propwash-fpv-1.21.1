@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": {
+    "particle": "propwash:item/part/motor/m1404_4600"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0.4197,
+        -0.4465
+      ],
+      "scale": [
+        0.433,
+        0.433,
+        0.433
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        10,
+        45,
+        0
+      ],
+      "translation": [
+        1.13,
+        2.3212,
+        0.975
+      ],
+      "scale": [
+        0.6346,
+        0.6346,
+        0.6346
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        9.6667,
+        0
+      ],
+      "scale": [
+        2.3704,
+        2.3704,
+        2.3704
+      ]
+    },
+    "gui": {
+      "rotation": [
+        25,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -4.97,
+        -2.3176
+      ],
+      "scale": [
+        3.8996,
+        3.8996,
+        3.8996
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        -2.1253,
+        0
+      ],
+      "scale": [
+        1.5113,
+        1.5113,
+        1.5113
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        -5,
+        0
+      ],
+      "scale": [
+        3.5555,
+        3.5555,
+        3.5555
+      ]
+    }
+  }
+}

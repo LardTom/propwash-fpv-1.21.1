@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "H": {
+      "item": "propwash:hd_chip"
+    },
+    "K": {
+      "item": "propwash:copper_coil"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "T": {
+      "item": "minecraft:tinted_glass"
+    }
+  },
+  "pattern": [
+    "BPB",
+    "HKH",
+    "KTK"
+  ],
+  "result": {
+    "id": "camdrones:gimbal_cine"
+  },
+  "show_notification": false
+}

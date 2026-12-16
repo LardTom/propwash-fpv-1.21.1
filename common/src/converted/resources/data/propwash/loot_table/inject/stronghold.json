@@ -1,0 +1,128 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 55
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:circuit_board",
+          "weight": 9,
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              },
+              "function": "minecraft:set_count"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:lipo_cell",
+          "weight": 8,
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              },
+              "function": "minecraft:set_count"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:stack_30",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:b6s_1100",
+          "weight": 4,
+          "functions": [
+            {
+              "components": {
+                "propwash:battery_charge": 0.4
+              },
+              "function": "minecraft:set_components"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:hd_chip",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:digital_lite",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:m2807_1300",
+          "weight": 3,
+          "functions": [
+            {
+              "count": 2,
+              "function": "minecraft:set_count"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:p7_2b",
+          "weight": 3,
+          "functions": [
+            {
+              "count": 4,
+              "function": "minecraft:set_count"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:m2306_1860",
+          "weight": 2,
+          "functions": [
+            {
+              "count": 2,
+              "function": "minecraft:set_count"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:b6s_1300",
+          "weight": 2,
+          "functions": [
+            {
+              "components": {
+                "propwash:battery_charge": 0.4
+              },
+              "function": "minecraft:set_components"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:race_5",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:long_range_7",
+          "weight": 2
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

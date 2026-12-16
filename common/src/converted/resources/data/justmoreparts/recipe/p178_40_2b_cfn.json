@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_prop",
+  "key": {
+    "B": {
+      "item": "minecraft:dried_kelp"
+    },
+    "C": {
+      "item": "minecraft:red_dye"
+    },
+    "M": {
+      "item": "propwash:carbon_plate"
+    },
+    "N": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "MC ",
+    "BNB"
+  ],
+  "result": {
+    "id": "justmoreparts:p178_40_2b_cfn",
+    "count": 4
+  }
+}

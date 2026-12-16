@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.lardtom.propwash.mixin.create",
+  "plugin": "de.lardtom.propwash.neoforge.bp.content.CreateMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BeltDeployerCallbacksMixin",
+    "DeployerFakePlayerAccessor"
+  ],
+  "client": [
+    "client.BeltRendererMixin",
+    "client.DepotRendererMixin",
+    "client.DeployerRendererMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

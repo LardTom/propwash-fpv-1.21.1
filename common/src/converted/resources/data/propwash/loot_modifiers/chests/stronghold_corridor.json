@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "loot_table_id": "minecraft:chests/stronghold_corridor",
+      "condition": "neoforge:loot_table_id"
+    }
+  ],
+  "table": "propwash:inject/stronghold"
+}

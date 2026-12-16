@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "M": {
+      "item": "minecraft:map"
+    },
+    "B": {
+      "item": "propwash:circuit_board"
+    }
+  },
+  "pattern": [
+    "IGI",
+    "IMI",
+    "IBI"
+  ],
+  "result": {
+    "id": "camdrones:flight_planner"
+  }
+}

@@ -1,0 +1,253 @@
+// Produktions-Testläufe des Fabric-Jars (Backport-Plan 2.11, Phase 7): das Release-Jar (remapJar) und ein remapptes
+// Selbsttest-Jar laufen wie bei Spielern auf Intermediary, auf Quilt Loader oder auf einem Fabric Loader und einer
+// Fabric API nach Wahl. Nur mit -PpropwashProd=quilt|fabric, nie im Jar, nie als Abhängigkeit. Aufruf: docs/backport-build.md §3
+import java.time.Duration
+
+def prodLoader = findProperty('propwashProd').toString()
+if (!(prodLoader in ['quilt', 'fabric'])) {
+    throw new GradleException("-PpropwashProd=quilt oder fabric, nicht '${prodLoader}'")
+}
+def quilt = prodLoader == 'quilt'
+def loaderVersion = (findProperty('propwashProdLoader') ?: (quilt ? quilt_loader_test_version : fabric_loader_version)).toString()
+def apiVersion = (findProperty('propwashProdApi') ?: fabric_version).toString()
+def extraMods = (findProperty('propwashProdMods') ?: '').toString().split(',')*.trim().findAll { it }
+def runName = (findProperty('propwashProdRun') ?: prodLoader).toString()
+def releaseJar = findProperty('propwashProdJar')?.toString()
+def relaxDepends = findProperty('propwashProdRelaxDepends') == 'true'
+def loomCache = new File(gradle.gradleUserHomeDir, "caches/fabric-loom/${minecraft_version}")
+def clientGameJar = new File(loomCache, 'minecraft-client.jar')
+def serverGameJar = new File(loomCache, 'minecraft-server.jar')
+def prop = { String key -> (quilt ? 'loader.' : 'fabric.') + key }
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Quilt'
+                url = uri('https://maven.quiltmc.org/repository/release/')
+            }
+        }
+        filter {
+            includeGroup('org.quiltmc')
+        }
+    }
+}
+
+configurations {
+    prodLoaderMeta {
+        transitive = false
+    }
+    prodLoaderClasspath {
+        transitive = false
+    }
+    prodMods {
+        transitive = false
+    }
+}
+
+dependencies {
+    def loaderModule = quilt ? "org.quiltmc:quilt-loader:${loaderVersion}" : "net.fabricmc:fabric-loader:${loaderVersion}"
+    prodLoaderMeta("${loaderModule}@json")
+    def meta = new groovy.json.JsonSlurper().parse(configurations.prodLoaderMeta.singleFile)
+    ['common', 'client', 'server'].collectMany { meta.libraries[it] ?: [] }.each { prodLoaderClasspath(it.name) }
+    prodLoaderClasspath(loaderModule)
+    if (quilt) {
+        prodLoaderClasspath("org.quiltmc:hashed:${minecraft_version}")
+    }
+    prodLoaderClasspath("net.fabricmc:intermediary:${minecraft_version}")
+    if (apiVersion != 'none') {
+        prodMods(apiVersion.contains(':') ? apiVersion : "net.fabricmc.fabric-api:fabric-api:${apiVersion}")
+    }
+    extraMods.each { prodMods(it) }
+}
+
+loom {
+    mixin {
+        add(sourceSets.devtest, 'propwash.dev.refmap.json')
+    }
+}
+
+def devtestNamedJar = tasks.register('prodDevtestNamedJar', Jar) {
+    group = 'propwash'
+    archiveClassifier = 'prod-devtest-named'
+    destinationDirectory = layout.buildDirectory.dir('prodtest')
+    from(sourceSets.devtest.output)
+    from(sourceSets.devtestMod.output) {
+        filesMatching('propwash.dev.mixins.json') {
+            filter { line -> line.contains('"package"') ? line + '\n  "refmap": "propwash.dev.refmap.json",' : line }
+        }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+def remapJarType = Class.forName('net.fabricmc.loom.task.RemapJarTask', true, tasks.named('remapJar').get().class.classLoader)
+def devtestJar = tasks.register('prodDevtestJar', remapJarType) {
+    group = 'propwash'
+    dependsOn(devtestNamedJar)
+    inputFile = devtestNamedJar.flatMap { it.archiveFile }
+    archiveClassifier = 'prod-devtest'
+    destinationDirectory = layout.buildDirectory.dir('prodtest')
+    classpath.from(sourceSets.devtest.compileClasspath)
+    addNestedDependencies = false
+}
+
+def mutedOptions = [
+        'soundCategory_master'  : '0.001', 'soundCategory_music': '0.0', 'soundCategory_record': '0.0',
+        'soundCategory_weather' : '0.0', 'soundCategory_block': '0.0', 'soundCategory_hostile': '0.0',
+        'soundCategory_neutral' : '0.0', 'soundCategory_player': '0.0', 'soundCategory_ambient': '0.0',
+        'soundCategory_voice'   : '0.0', 'pauseOnLostFocus': 'false', 'onboardAccessibility': 'false',
+        'renderDistance'        : '6', 'simulationDistance': '5', 'guiScale': '0', 'tutorialStep': 'none',
+]
+
+def installMods = { File dir ->
+    File mods = new File(dir, 'mods')
+    mods.deleteDir()
+    mods.mkdirs()
+    [releaseJar ? file(releaseJar) : tasks.remapJar.archiveFile.get().asFile, devtestJar.get().archiveFile.get().asFile].each { jar ->
+        java.nio.file.Files.copy(jar.toPath(), new File(mods, jar.name).toPath())
+    }
+    if (relaxDepends) {
+        File copy = new File(mods, (releaseJar ? file(releaseJar) : tasks.remapJar.archiveFile.get().asFile).name)
+        java.nio.file.FileSystems.newFileSystem(copy.toPath()).withCloseable { fs ->
+            def entry = fs.getPath('fabric.mod.json')
+            String json = new String(java.nio.file.Files.readAllBytes(entry), 'UTF-8')
+            json = json.replaceAll(/"fabricloader": ">=[^"]*"/, "\"fabricloader\": \">=${quilt ? '0.19.5' : loaderVersion}\"")
+                    .replaceAll(/"fabric-api": ">=[^"]*"/, "\"fabric-api\": \">=${apiVersion.contains(':') ? apiVersion.tokenize(':').last() : apiVersion}\"")
+            java.nio.file.Files.write(entry, json.getBytes('UTF-8'))
+            logger.lifecycle("Produktionslauf: depends im Jar-Abzug gelockert: ${json.find(/"depends"[^}]*}/)?.replaceAll(/\s+/, ' ')}")
+        }
+    }
+    configurations.prodMods.files.each { jar ->
+        java.nio.file.Files.copy(jar.toPath(), new File(mods, jar.name).toPath())
+    }
+    logger.lifecycle("Produktionslauf ${prodLoader} ${loaderVersion}: Mods ${mods.list().sort().join(', ')}")
+}
+
+def checkResult = { File dir, String label, boolean scanLog ->
+    File result = new File(dir, 'propwash-selftest-result.txt')
+    if (!result.exists()) {
+        throw new GradleException("${label}: keine Ergebnisdatei – Spiel abgestürzt oder vorzeitig beendet? Log: ${new File(dir, 'logs/latest.log')}")
+    }
+    String text = result.getText('UTF-8').trim()
+    if (!text.startsWith('PASS')) {
+        throw new GradleException("${label} fehlgeschlagen: ${text}")
+    }
+    if (scanLog) {
+        def bad = new File(dir, 'logs/latest.log').readLines('UTF-8').findAll { line ->
+            line =~ /\/(ERROR|FATAL)\]/ && !(line =~ /No data fixer registered for (propwash|justmoreparts|camdrones|mobdefense):/) ||
+                    line.contains('MixinApplyError') || line.contains('InvalidMixinException') ||
+                    line.contains('InvalidInjectionException') || line.contains('Mixin apply failed')
+        }
+        if (!bad.isEmpty()) {
+            throw new GradleException("${label}: ${bad.size()} Fehlerzeilen im Log, erste: ${bad.first()}")
+        }
+    }
+    logger.lifecycle("${label}: ${text}")
+}
+
+def launcher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(java_version.toInteger()) }
+
+tasks.register('runServerSmokeProd', JavaExec) {
+    group = 'propwash'
+    description = 'Server-Rauchtest mit Release-Jar und Selbsttest-Jar auf Quilt oder Fabric (Intermediary).'
+    dependsOn(tasks.named('remapJar'), devtestJar)
+    File dir = file("runs/prod-${runName}-server")
+    int port = rootProject.propwashServerPorts.fabric
+    javaLauncher = launcher
+    workingDir = dir
+    classpath = configurations.prodLoaderClasspath
+    mainClass = quilt ? 'org.quiltmc.loader.impl.launch.knot.KnotServer' : 'net.fabricmc.loader.impl.launch.knot.KnotServer'
+    maxHeapSize = '2G'
+    systemProperty(prop('gameJarPath'), serverGameJar.absolutePath)
+    systemProperty('java.awt.headless', 'true')
+    systemProperty('propwash.serversmoke', 'true')
+    if (findProperty('propwashMixinDiag') == 'true') {
+        systemProperty('mixin.env.ignoreRequired', 'true')
+    }
+    if (quilt) {
+        systemProperty('loader.disable_forked_guis', 'true')
+    }
+    args('--nogui')
+    timeout = Duration.ofMinutes(15)
+    doFirst {
+        if (!serverGameJar.exists()) {
+            throw new GradleException("Server-Jar fehlt: ${serverGameJar} (einmal :fabric:runServerSmoke laufen lassen)")
+        }
+        try {
+            new ServerSocket(port).close()
+        } catch (IOException e) {
+            throw new GradleException("Port ${port} ist belegt (${e.message}); -PpropwashServerPort=<n>")
+        }
+        dir.mkdirs()
+        new File(dir, 'world').deleteDir()
+        new File(dir, 'propwash-selftest-result.txt').delete()
+        new File(dir, 'eula.txt').setText('eula=true\n', 'UTF-8')
+        new File(dir, 'server.properties').setText([
+                'online-mode=false',
+                "server-port=${port}".toString(),
+                'level-type=minecraft\\:flat',
+                'generator-settings={"layers"\\:[{"block"\\:"minecraft\\:bedrock","height"\\:1},{"block"\\:"minecraft\\:dirt","height"\\:2},{"block"\\:"minecraft\\:grass_block","height"\\:1}],"biome"\\:"minecraft\\:plains"}',
+                'generate-structures=false',
+                'spawn-protection=16',
+                'view-distance=6',
+                'simulation-distance=5',
+                'sync-chunk-writes=false',
+        ].join('\n') + '\n', 'UTF-8')
+        installMods(dir)
+    }
+    doLast {
+        checkResult(dir, "Server-Rauchtest (${prodLoader} ${loaderVersion}, Produktion)", true)
+    }
+}
+
+tasks.register('runClientSelftestProd', JavaExec) {
+    group = 'propwash'
+    description = 'Client-Selbsttest mit Release-Jar und Selbsttest-Jar auf Quilt oder Fabric (Intermediary).'
+    dependsOn(tasks.named('remapJar'), devtestJar)
+    File dir = file("runs/prod-${runName}-client")
+    javaLauncher = launcher
+    workingDir = dir
+    classpath = configurations.prodLoaderClasspath + configurations.minecraftRuntimeLibraries + files(clientGameJar)
+    mainClass = quilt ? 'org.quiltmc.loader.impl.launch.knot.KnotClient' : 'net.fabricmc.loader.impl.launch.knot.KnotClient'
+    maxHeapSize = '4G'
+    if (System.getProperty('os.name').toLowerCase().contains('mac')) {
+        jvmArgs('-XstartOnFirstThread')
+    }
+    systemProperty('propwash.selftest', 'true')
+    if (findProperty('propwashMixinDiag') == 'true') {
+        systemProperty('mixin.env.ignoreRequired', 'true')
+    }
+    rootProject.propwashSelftestProperties.each { key, value -> systemProperty(key, value) }
+    rootProject.propwashTestWindowProperties.each { key, value -> systemProperty(key, value) }
+    if (quilt) {
+        systemProperty('loader.disable_forked_guis', 'true')
+    }
+    args('--username', 'PropwashTest', '--uuid', '00000000-0000-4000-8000-000000000001', '--accessToken', '0',
+            '--userType', 'legacy', '--version', minecraft_version, '--versionType', 'release',
+            '--gameDir', dir.absolutePath,
+            '--assetsDir', new File(gradle.gradleUserHomeDir, 'caches/fabric-loom/assets').absolutePath,
+            '--assetIndex', '17')
+    timeout = Duration.ofMinutes(25)
+    doFirst {
+        dir.mkdirs()
+        new File(dir, 'propwash-selftest-result.txt').delete()
+        File options = new File(dir, 'options.txt')
+        List<String> lines = options.exists() ? options.readLines('UTF-8') : ['version:3955']
+        Set<String> seen = []
+        lines = lines.collect { line ->
+            int colon = line.indexOf(':')
+            String key = colon > 0 ? line.substring(0, colon) : null
+            if (key != null && mutedOptions.containsKey(key)) {
+                seen << key
+                return "${key}:${mutedOptions[key]}".toString()
+            }
+            return line
+        }
+        mutedOptions.each { key, value -> if (!seen.contains(key)) lines << "${key}:${value}".toString() }
+        options.setText(lines.join('\n') + '\n', 'UTF-8')
+        installMods(dir)
+    }
+    doLast {
+        checkResult(dir, "Selbsttest (${prodLoader} ${loaderVersion}, Produktion)", false)
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "loader": "propwash:mesh",
+  "mesh": "propwash:block/battery_charger_charging",
+  "textures": {
+    "particle": "propwash:block/battery_charger_side"
+  }
+}

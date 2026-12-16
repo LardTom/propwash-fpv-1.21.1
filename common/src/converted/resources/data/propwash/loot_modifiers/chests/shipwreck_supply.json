@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "loot_table_id": "minecraft:chests/shipwreck_supply",
+      "condition": "neoforge:loot_table_id"
+    }
+  ],
+  "table": "propwash:inject/shipwreck_supply"
+}

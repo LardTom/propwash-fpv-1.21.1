@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 48
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:bando_map",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "propwash:bando_map"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:analog_nano",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:circuit_board",
+          "weight": 10,
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              },
+              "function": "minecraft:set_count"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:carbon_plate",
+          "weight": 8,
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              },
+              "function": "minecraft:set_count"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:analog_race",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "propwash:goggles_analog",
+          "weight": 4
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

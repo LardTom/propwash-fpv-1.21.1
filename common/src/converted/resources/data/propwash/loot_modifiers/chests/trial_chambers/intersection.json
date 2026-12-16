@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "loot_table_id": "minecraft:chests/trial_chambers/intersection",
+      "condition": "neoforge:loot_table_id"
+    }
+  ],
+  "table": "propwash:inject/trial_chambers"
+}

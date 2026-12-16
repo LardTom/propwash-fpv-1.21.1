@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "entries": [
+    "propwash:chests/abandoned_mineshaft",
+    "propwash:chests/ancient_city",
+    "propwash:chests/desert_pyramid",
+    "propwash:chests/end_city_treasure",
+    "propwash:chests/jungle_temple",
+    "propwash:chests/pillager_outpost",
+    "propwash:chests/shipwreck_supply",
+    "propwash:chests/simple_dungeon",
+    "propwash:chests/stronghold_corridor",
+    "propwash:chests/stronghold_crossing",
+    "propwash:chests/trial_chambers/intersection",
+    "propwash:chests/trial_chambers/reward",
+    "propwash:chests/trial_chambers/reward_ominous",
+    "propwash:chests/trial_chambers/supply",
+    "propwash:chests/village/village_cartographer",
+    "propwash:chests/village/village_desert_house",
+    "propwash:chests/village/village_plains_house",
+    "propwash:chests/village/village_savanna_house",
+    "propwash:chests/village/village_snowy_house",
+    "propwash:chests/village/village_taiga_house",
+    "propwash:chests/village/village_toolsmith"
+  ]
+}

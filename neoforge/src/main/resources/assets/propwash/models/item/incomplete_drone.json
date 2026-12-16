@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": {
+    "particle": "propwash:item/incomplete_drone"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        45,
+        0
+      ],
+      "translation": [
+        -0.1739,
+        2.2974,
+        -0.0566
+      ],
+      "scale": [
+        0.1644,
+        0.1644,
+        0.1644
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        10,
+        45,
+        0
+      ],
+      "translation": [
+        0.9064,
+        2.45,
+        0.9977
+      ],
+      "scale": [
+        0.2114,
+        0.2114,
+        0.2114
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -0.173,
+        12.1666,
+        -0.173
+      ],
+      "scale": [
+        0.2313,
+        0.2313,
+        0.2313
+      ]
+    },
+    "gui": {
+      "rotation": [
+        42,
+        205,
+        0
+      ],
+      "translation": [
+        0.3888,
+        -1.1419,
+        -0.8378
+      ],
+      "scale": [
+        0.3912,
+        0.3912,
+        0.3912
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        -90,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -0.5
+      ],
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ]
+    }
+  }
+}

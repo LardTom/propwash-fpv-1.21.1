@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "propwash:circuit_board"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "K": {
+      "item": "create:redstone_link"
+    },
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "R": {
+      "item": "minecraft:redstone_torch"
+    }
+  },
+  "pattern": [
+    "LRL",
+    "GKG",
+    " C "
+  ],
+  "result": {
+    "id": "propwash:remote"
+  },
+  "show_notification": false
+}

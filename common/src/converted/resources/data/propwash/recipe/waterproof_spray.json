@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "H": {
+      "item": "minecraft:honeycomb"
+    },
+    "R": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "pattern": [
+    " N ",
+    "NHN",
+    "NRN"
+  ],
+  "result": {
+    "id": "propwash:waterproof_spray"
+  }
+}

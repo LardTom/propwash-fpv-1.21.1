@@ -1,0 +1,68 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "minecraft:dispenser"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "mobdefense:dispenser_mount"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_stack"
+        },
+        {
+          "item": "propwash:circuit_board"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_stack"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_stack"
+        },
+        {
+          "item": "propwash:copper_coil"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_stack"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_stack"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_stack"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "propwash:incomplete_stack"
+  }
+}

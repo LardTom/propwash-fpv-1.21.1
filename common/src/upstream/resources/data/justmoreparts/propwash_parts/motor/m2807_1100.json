@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "mass_g": 47.5,
+  "stator": "2807",
+  "kv": 1100,
+  "mount": "propwash:m28",
+  "max_current_a": 40.0,
+  "resistance_ohm": 0.0978,
+  "cells": [
+    6,
+    8
+  ],
+  "thermal": {
+    "cooling_w_per_k": 0.14,
+    "cooling_w_per_k_per_rad_s": 0.000468,
+    "derate_start_c": 140.0,
+    "max_temp_c": 160.0
+  },
+  "sort": 126,
+  "visual": {
+    "accent": "#6d4fb0"
+  }
+}

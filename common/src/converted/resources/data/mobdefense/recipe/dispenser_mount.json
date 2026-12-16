@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_accessory",
+  "key": {
+    "B": {
+      "item": "propwash:circuit_board"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "D": {
+      "item": "minecraft:dispenser"
+    },
+    "C": {
+      "item": "propwash:copper_coil"
+    }
+  },
+  "pattern": [
+    " B ",
+    "NDN",
+    " C "
+  ],
+  "result": {
+    "id": "mobdefense:dispenser_mount"
+  }
+}

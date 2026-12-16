@@ -1,0 +1,128 @@
+plugins {
+    id 'java-library'
+}
+
+base {
+    archivesName = "${mod_id}-${project.name}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly('org.jspecify:jspecify:1.0.0')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = java_version.toInteger()
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+tasks.withType(Jar).configureEach {
+    from(rootProject.files('LICENSE', 'LICENSE-MIT', 'NOTICE')) {
+        rename { "${it}_${mod_name}" }
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_name,
+                'Specification-Vendor'  : mod_author,
+                'Specification-Version' : project.jar.archiveVersion,
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.jar.archiveVersion,
+                'Implementation-Vendor' : mod_author,
+                'Built-On-Minecraft'    : minecraft_version
+        ])
+    }
+}
+
+processResources {
+    var expandProps = [
+            'version'                      : version,
+            'group'                        : project.group,
+            'minecraft_version'            : minecraft_version,
+            'minecraft_version_range'      : minecraft_version_range,
+            'fabric_version'               : fabric_version,
+            'fabric_loader_version'        : fabric_loader_version,
+            'fabric_loader_min_version'    : fabric_loader_min_version,
+            'fabric_api_min_version'       : fabric_api_min_version,
+            'mod_name'                     : mod_name,
+            'mod_author'                   : mod_author,
+            'mod_id'                       : mod_id,
+            'license'                      : license,
+            'description'                  : project.description,
+            'neoforge_version'             : neoforge_version,
+            'neoforge_version_range'       : neoforge_version_range,
+            'neoforge_loader_version_range': neoforge_loader_version_range,
+            'credits'                      : credits,
+            'homepage_url'                 : homepage_url,
+            'java_version'                 : java_version
+    ]
+
+    var jsonExpandProps = expandProps.collectEntries {
+        key, value -> [(key): value instanceof String ? value.replace('\n', '\\\\n') : value]
+    }
+
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand expandProps
+    }
+
+    filesMatching(['pack.mcmeta', 'fabric.mod.json', '*.mixins.json']) {
+        expand jsonExpandProps
+    }
+
+    inputs.properties(expandProps)
+}
+
+// Vorschau-Build (Abschnitt „Vorschau-Build“ in docs/backport-build.md, Schalter -Ppropwash_preview im Wurzel-Build):
+// Kennzeichen preview=true|false in META-INF/propwash-build.properties und im Manifest (Propwash-Preview), Jar-Zusatz
+// -preview (Fabric am remapJar), keine Maven-Veröffentlichung. Das Spiel liest beides nicht.
+def propwashPreviewOn = rootProject.ext.propwashPreview as boolean
+def propwashPreviewFlag = propwashPreviewOn ? 'true' : 'false'
+
+processResources {
+    inputs.property('propwash_preview', propwashPreviewFlag)
+    filesMatching('META-INF/propwash-build.properties') {
+        expand(propwash_preview: propwashPreviewFlag)
+    }
+}
+
+jar {
+    manifest {
+        attributes('Propwash-Preview': propwashPreviewFlag)
+    }
+}
+
+if (propwashPreviewOn) {
+    plugins.withId('net.fabricmc.fabric-loom-remap') {
+        tasks.named('remapJar') {
+            archiveClassifier = 'preview'
+        }
+    }
+    if (project.name != 'fabric') {
+        jar {
+            archiveClassifier = 'preview'
+        }
+    }
+}
+
+tasks.withType(AbstractPublishToMaven).configureEach {
+    doFirst {
+        if (propwashPreviewOn) {
+            throw new GradleException('Vorschau-Builds (-Ppropwash_preview=true) werden nicht veröffentlicht')
+        }
+    }
+}

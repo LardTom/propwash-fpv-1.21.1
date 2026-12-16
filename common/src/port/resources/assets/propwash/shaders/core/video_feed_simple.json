@@ -1,0 +1,9 @@
+{
+    "vertex": "propwash/screenquad",
+    "fragment": "propwash/video_feed_simple",
+    "samplers": [
+        { "name": "InSampler" }
+    ],
+    "uniforms": [
+    ]
+}

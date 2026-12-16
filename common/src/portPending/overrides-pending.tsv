@@ -1,0 +1,2 @@
+# Vorbereitete Ersatzdateien, die erst mit ihrem Port übersetzen. Beim Einbau nach common/src/port/java verschieben und die Zeile hinten an sync/overrides.tsv anfügen.
+de/lardtom/propwash/freecam/client/FreecamTab.java	02cf4d91f740db56e0a9ee534a7ce703384aa49b	Stub Freecam: nur die Tab-Id; braucht ConfigTabs (Phase 4)

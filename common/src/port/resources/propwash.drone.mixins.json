@@ -1,0 +1,38 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.lardtom.propwash.mixin.drone",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EntityDataAccessorMixin",
+    "ItemEntityAccessor",
+    "ServerPlayerMixin",
+    "AttributeCommandMixin",
+    "SculkShriekerBlockEntityMixin",
+    "WardenMixin",
+    "EnderDragonMixin",
+    "WitherBossAccessor"
+  ],
+  "client": [
+    "client.CameraMixin",
+    "client.GameRendererMixin",
+    "client.HumanoidModelMixin",
+    "client.ItemEntityRendererMixin",
+    "client.ItemInHandLayerMixin",
+    "client.ItemInHandRendererMixin",
+    "client.LevelRendererMixin",
+    "client.LightTextureMixin",
+    "client.LivingEntityMixin",
+    "client.LocalPlayerMixin",
+    "client.PlayerRendererMixin",
+    "client.ScreenEffectRendererAccessor",
+    "client.MultiPlayerGameModeMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

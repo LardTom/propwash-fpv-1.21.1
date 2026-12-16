@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_battery",
+  "key": {
+    "L": {
+      "item": "propwash:lipo_cell"
+    },
+    "K": {
+      "item": "minecraft:comparator"
+    },
+    "B": {
+      "item": "propwash:circuit_board"
+    }
+  },
+  "pattern": [
+    "LKL",
+    "LBL",
+    "LLL"
+  ],
+  "result": {
+    "id": "camdrones:smart_6s_8560_hv"
+  }
+}

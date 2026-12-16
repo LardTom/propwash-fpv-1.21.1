@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_video",
+  "key": {
+    "A": {
+      "item": "minecraft:lightning_rod"
+    },
+    "H": {
+      "item": "propwash:hd_chip"
+    },
+    "B": {
+      "item": "propwash:circuit_board"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "pattern": [
+    "A A",
+    "HBH",
+    " G "
+  ],
+  "result": {
+    "id": "camdrones:cam_link_pro"
+  }
+}

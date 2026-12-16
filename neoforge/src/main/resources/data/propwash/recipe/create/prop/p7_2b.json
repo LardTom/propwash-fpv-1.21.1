@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "propwash:carbon_plate"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "propwash:p7_2b",
+      "count": 4
+    }
+  ]
+}

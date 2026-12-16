@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "loot_table_id": "minecraft:chests/simple_dungeon",
+      "condition": "neoforge:loot_table_id"
+    }
+  ],
+  "table": "propwash:inject/simple_dungeon"
+}

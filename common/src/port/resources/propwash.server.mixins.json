@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.lardtom.propwash.mixin.server",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ChunkMapMixin",
+    "PlayerChunkSenderMixin",
+    "TrackedEntityMixin",
+    "CameraChunkMapMixin",
+    "CameraTrackedEntityMixin"
+  ],
+  "client": [
+    "client.CameraClientChunkCacheMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

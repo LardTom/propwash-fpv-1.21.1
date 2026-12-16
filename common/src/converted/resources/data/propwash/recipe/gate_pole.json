@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "propwash_gate",
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "pattern": [
+    "G",
+    "B",
+    "B"
+  ],
+  "result": {
+    "id": "propwash:gate_pole",
+    "count": 2
+  }
+}

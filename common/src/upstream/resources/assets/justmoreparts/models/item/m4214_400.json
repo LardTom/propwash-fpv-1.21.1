@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": {
+    "particle": "justmoreparts:item/part/motor/m4214_400"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0.7397,
+        -0.956
+      ],
+      "scale": [
+        0.4479,
+        0.4479,
+        0.4479
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        10,
+        45,
+        0
+      ],
+      "translation": [
+        1.13,
+        1.3546,
+        0.8046
+      ],
+      "scale": [
+        0.6624,
+        0.6624,
+        0.6624
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        9.4502,
+        0
+      ],
+      "scale": [
+        1.2549,
+        1.2549,
+        1.2549
+      ]
+    },
+    "gui": {
+      "rotation": [
+        25,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -5.4111,
+        -2.5233
+      ],
+      "scale": [
+        2.1107,
+        2.1107,
+        2.1107
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        -2.2164,
+        0
+      ],
+      "scale": [
+        0.7835,
+        0.7835,
+        0.7835
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        -5.3247,
+        0
+      ],
+      "scale": [
+        1.8824,
+        1.8824,
+        1.8824
+      ]
+    }
+  }
+}

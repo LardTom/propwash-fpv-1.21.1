@@ -1,0 +1,214 @@
+plugins {
+    id 'multiloader-common'
+    id 'net.neoforged.moddev'
+}
+
+neoForge {
+    neoFormVersion = neo_form_version
+    def at = file('src/port/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers.from(at.absolutePath)
+    }
+    addModdingDependenciesTo(sourceSets.test)
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['src/upstream/java', 'src/port/java']
+        resources.srcDirs = ['src/upstream/resources', 'src/port/resources', 'src/converted/resources']
+    }
+    test {
+        java.srcDirs = ['src/test/java', 'src/portTest/java']
+        resources.srcDirs = ['src/test/resources', 'src/portTest/resources']
+    }
+    devtest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+dependencies {
+    compileOnly('net.fabricmc:sponge-mixin:0.15.4+mixin.0.8.7')
+    compileOnly(annotationProcessor('io.github.llamalad7:mixinextras-common:0.5.3'))
+    devtestCompileOnly('net.fabricmc:sponge-mixin:0.15.4+mixin.0.8.7')
+    devtestCompileOnly('org.jspecify:jspecify:1.0.0')
+
+    testCompileOnly('org.jspecify:jspecify:1.0.0')
+    testImplementation('org.junit.jupiter:junit-jupiter:5.11.3')
+    testRuntimeOnly('org.junit.platform:junit-platform-launcher')
+}
+
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonDevtestJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonDevtestResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    sourceSets.main.java.srcDirs.each { dir -> commonJava dir }
+    sourceSets.main.resources.srcDirs.each { dir -> commonResources dir }
+    commonDevtestJava file('src/devtest/java')
+    commonDevtestResources file('src/devtest/resources')
+}
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements'].each { variant ->
+    configurations.named(variant) {
+        attributes {
+            attribute(loaderAttribute, 'common')
+        }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+        configurations.named(variant) {
+            attributes {
+                attribute(loaderAttribute, 'common')
+            }
+        }
+    }
+}
+
+tasks.named('test', Test) {
+    filter {
+        excludeTestsMatching 'de.lardtom.justmoreparts.*'
+    }
+    useJUnitPlatform {
+        if (!System.getenv('PROPWASH_CALIBRATION_ADDON')) {
+            excludeTags 'addon-daten'
+        }
+    }
+    testLogging {
+        events 'failed'
+        exceptionFormat = 'full'
+    }
+    outputs.cacheIf('Tests laufen immer selbst') { false }
+    systemProperty 'propwash.testResources', file('src/test/resources').absolutePath
+    // CreateBridgeRecipesTest liest die erzeugten Create-Rezepte, Zwischen-Items und Id-Listen außerhalb von common
+    inputs.files(rootProject.fileTree('neoforge/src/main/resources') { include 'data/propwash/recipe/create/**', 'assets/**' },
+            rootProject.fileTree('tools/create-bridge') { include '*.json', 'ref/*.json' })
+            .withPropertyName('createBridge').withPathSensitivity(PathSensitivity.RELATIVE)
+    ['PROPWASH_CALIBRATION_OUT', 'PROPWASH_CALIBRATION_ADDON'].each { name ->
+        if (System.getenv(name)) {
+            environment(name, System.getenv(name))
+            outputs.upToDateWhen { false }
+        }
+    }
+}
+
+// Prüfstands-Tests von Just More Parts melden JMP-Teile im gemeinsamen Register an (wie in ihrem eigenen Repo): eigene JVM
+def testJmp = tasks.register('testJmp', Test) {
+    description = 'JUnit von Just More Parts (6a) in eigener JVM'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    filter {
+        includeTestsMatching 'de.lardtom.justmoreparts.*'
+    }
+    useJUnitPlatform()
+    testLogging {
+        events 'failed'
+        exceptionFormat = 'full'
+    }
+    outputs.cacheIf('Tests laufen immer selbst') { false }
+    systemProperty 'propwash.testResources', file('src/test/resources').absolutePath
+}
+
+tasks.named('test', Test) {
+    exclude 'de/lardtom/camdrones/**'
+}
+def testCamdrones = tasks.register('testCamdrones', Test) {
+    description = 'JUnit aus Camera Drones in eigener JVM: ihre Teile landen in denselben globalen Registern wie die des Kerns'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        if (!System.getenv('PROPWASH_CALIBRATION_ADDON')) {
+            excludeTags 'addon-daten'
+        }
+    }
+    filter {
+        includeTestsMatching 'de.lardtom.camdrones.*'
+    }
+    testLogging {
+        events 'failed'
+        exceptionFormat = 'full'
+    }
+    outputs.cacheIf('Tests laufen immer selbst') { false }
+    systemProperty 'propwash.testResources', file('src/test/resources').absolutePath
+}
+tasks.named('check') {
+    dependsOn testJmp
+    dependsOn testCamdrones
+}
+
+// Vorschau-Build (docs/backport-build.md, Abschnitt „Vorschau-Build“): JUnit prüft die Konstante gegen -Ppropwash_preview.
+tasks.named('test', Test) {
+    systemProperty 'propwash.preview.expected', rootProject.ext.propwashPreview ? 'true' : 'false'
+}
+
+// Vorschau-Schalter als Konstante wie in main: Jeder Gradle-Build erzeugt preview/PreviewSwitch aus der Vorlage (per Sync in
+// src/upstream/java) mit ENABLED = <Schalter> und VERSION = <Version> und kompiliert sie statt der Vorlage, auch in fabric und
+// neoforge (commonPreviewSwitch, multiloader-loader.gradle). Zur Laufzeit liest nichts den Schalter.
+def previewSwitchTemplate = file('src/upstream/java/de/lardtom/propwash/preview/PreviewSwitch.java')
+def previewSwitchDir = layout.buildDirectory.dir('generated/sources/previewSwitch/java')
+def generatePreviewSwitch = tasks.register('generatePreviewSwitch') {
+    def enabled = rootProject.ext.propwashPreview ? 'true' : 'false'
+    def shownVersion = version.toString()
+    def template = previewSwitchTemplate
+    def outDir = previewSwitchDir
+    inputs.property('enabled', enabled)
+    inputs.property('version', shownVersion)
+    inputs.file(template)
+    outputs.dir(outDir)
+    doLast {
+        if (!(shownVersion ==~ /[0-9A-Za-z.+_-]+/)) {
+            throw new GradleException("Version ${shownVersion}: im Vorschau-Wasserzeichen nur Ziffern, Buchstaben und . + _ -")
+        }
+        def enabledLine = '    public static final boolean ENABLED = false;\n'
+        def versionLine = '    public static final String VERSION = "";\n'
+        def text = template.getText('UTF-8')
+        if (text.count(enabledLine) != 1 || text.count(versionLine) != 1) {
+            throw new GradleException("${template}: Vorlage braucht genau eine Zeile ENABLED = false und eine Zeile VERSION = \"\"")
+        }
+        text = text.replace(enabledLine, "    public static final boolean ENABLED = ${enabled};\n")
+                .replace(versionLine, "    public static final String VERSION = \"${shownVersion}\";\n")
+        def root = outDir.get().asFile
+        root.deleteDir()
+        def target = new File(root, 'de/lardtom/propwash/preview/PreviewSwitch.java')
+        target.parentFile.mkdirs()
+        target.setText(text, 'UTF-8')
+    }
+}
+
+configurations {
+    commonPreviewSwitch {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    commonPreviewSwitch(previewSwitchDir.get().asFile) {
+        builtBy(generatePreviewSwitch)
+    }
+}
+
+tasks.named('compileJava', JavaCompile) {
+    dependsOn(generatePreviewSwitch)
+    source(previewSwitchDir)
+    exclude { it.file == previewSwitchTemplate }
+}

@@ -1,0 +1,207 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.18.2' apply false
+    id 'net.neoforged.moddev' version '2.0.147' apply false
+}
+
+ext.propwashRunDirs = [
+        client     : 'runs/client',
+        selftest   : 'runs/selftest-client',
+        smoke      : 'runs/smoke-client',
+        server     : 'runs/server',
+        serverSmoke: 'runs/smoke-server',
+]
+
+ext.propwashSelftestProperties = [:]
+def selftestOnly = findProperty('propwashSelftestOnly')?.toString()?.trim()
+if (selftestOnly) {
+    propwashSelftestProperties['propwash.selftest.only'] = selftestOnly
+}
+def selftestList = findProperty('propwashSelftestList')
+if (selftestList != null && selftestList.toString() != 'false') {
+    propwashSelftestProperties['propwash.selftest.list'] = 'true'
+}
+
+// Vorschau-Build (docs/backport-build.md, Abschnitt „Vorschau-Build“): -Ppropwash_preview=true landet beim Bauen als
+// Konstante PreviewSwitch.ENABLED im Code (common/build.gradle, generatePreviewSwitch). Nur true oder false; mit true nur
+// bei einer Vorab-Nummer mit „-“. Selbsttest (propwash.selftest.preview) und JUnit (propwash.preview.expected) prüfen ihn.
+def previewSwitch = findProperty('propwash_preview')?.toString()?.trim() ?: 'false'
+if (!(previewSwitch in ['true', 'false'])) {
+    throw new GradleException("-Ppropwash_preview=${previewSwitch}: nur true oder false")
+}
+ext.propwashPreview = previewSwitch == 'true'
+if (propwashPreview && !version.toString().contains('-')) {
+    throw new GradleException("-Ppropwash_preview=true mit der Release-Nummer ${version}: ein Vorschau-Build trägt die Vorab-Nummer seines Release-Kandidaten (0.6.0-rc.N+1.21.1)")
+}
+propwashSelftestProperties['propwash.selftest.preview'] = previewSwitch
+if (findProperty('propwashShots')?.toString() == 'true') {
+    propwashSelftestProperties['propwash.selftest.shots'] = 'true'
+}
+// Bilder für das GitHub-README (tools/github/AUFNAHMEN.md): nur auf Anfrage, mit -PpropwashSelftestOnly=listing
+if (findProperty('propwashListing')?.toString() == 'true') {
+    propwashSelftestProperties['propwash.selftest.listing'] = 'true'
+}
+
+def serverPortBase = {
+    def explicit = findProperty('propwashServerPort')?.toString()?.trim()
+    if (explicit) {
+        return explicit.toInteger()
+    }
+    def slot = System.getenv('PROPWASH_MC_SLOT')?.trim()
+    return slot != null && slot.isInteger() ? 25800 + 10 * slot.toInteger() : 25800
+}()
+ext.propwashServerPorts = [fabric: serverPortBase, neoforge: serverPortBase + 1]
+
+ext.propwashTestWindowProperties = findProperty('propwashTestWindowFront')?.toString() == 'true' ? [:] :
+        ['propwash.testwindow.background': 'true']
+
+def mutedOptions = [
+        'soundCategory_master'  : '0.001',
+        'soundCategory_music'   : '0.0',
+        'soundCategory_record'  : '0.0',
+        'soundCategory_weather' : '0.0',
+        'soundCategory_block'   : '0.0',
+        'soundCategory_hostile' : '0.0',
+        'soundCategory_neutral' : '0.0',
+        'soundCategory_player'  : '0.0',
+        'soundCategory_ambient' : '0.0',
+        'soundCategory_voice'   : '0.0',
+        'pauseOnLostFocus'      : 'false',
+        'onboardAccessibility'  : 'false',
+]
+def selftestOptions = [
+        'renderDistance'    : '6',
+        'simulationDistance': '5',
+        'guiScale'          : '0',
+        'tutorialStep'      : 'none',
+]
+def optionsDataVersion = '3955'
+
+tasks.register('prepareRuns') {
+    group = 'propwash'
+    description = 'Schreibt stumme options.txt in die Client-Run-Verzeichnisse der Runs im Aufruf (direkt aufgerufen: alle).'
+    def targets = []
+    ['fabric', 'neoforge'].each { loader ->
+        targets << [dir: file("${loader}/${propwashRunDirs.client}"), options: mutedOptions, task: ":${loader}:runClient".toString(), test: false, loader: loader]
+        targets << [dir: file("${loader}/${propwashRunDirs.selftest}"), options: mutedOptions + selftestOptions, task: ":${loader}:runClientSelftest".toString(), test: true, loader: loader]
+        targets << [dir: file("${loader}/${propwashRunDirs.smoke}"), options: mutedOptions + selftestOptions, task: ":${loader}:runClientSmoke".toString(), test: true, loader: loader]
+    }
+    def background = !propwashTestWindowProperties.isEmpty()
+    outputs.upToDateWhen { false }
+    doLast {
+        def planned = gradle.taskGraph.allTasks*.path as Set
+        def used = targets.findAll { planned.contains(it.task) }
+        (used ?: targets).each { target ->
+            File dir = target.dir
+            Map<String, String> options = target.options
+            dir.mkdirs()
+            File file = new File(dir, 'options.txt')
+            List<String> lines = file.exists() ? file.readLines('UTF-8') : ["version:${optionsDataVersion}".toString()]
+            Set<String> seen = []
+            List<String> patched = lines.collect { line ->
+                int colon = line.indexOf(':')
+                String key = colon > 0 ? line.substring(0, colon) : null
+                if (key != null && options.containsKey(key)) {
+                    seen << key
+                    return "${key}:${options[key]}".toString()
+                }
+                return line
+            }
+            options.each { key, value ->
+                if (!seen.contains(key)) {
+                    patched << "${key}:${value}".toString()
+                }
+            }
+            file.setText(patched.join('\n') + '\n', 'UTF-8')
+            logger.lifecycle("prepareRuns: ${project.relativePath(file)} stumm geschaltet")
+            if (target.loader == 'neoforge') {
+                File fml = new File(dir, 'config/fml.toml')
+                boolean early = !(target.test && background)
+                List<String> fmlLines = fml.exists() ? fml.readLines('UTF-8').findAll { !it.trim().startsWith('earlyWindowControl') } : []
+                fmlLines << "earlyWindowControl = ${early}".toString()
+                fml.parentFile.mkdirs()
+                fml.setText(fmlLines.join('\n') + '\n', 'UTF-8')
+            }
+        }
+    }
+}
+
+tasks.register('prepareServerSmoke') {
+    group = 'propwash'
+    description = 'Legt eula.txt und server.properties für den Server-Rauchtest der Loader im Aufruf an (direkt aufgerufen: beide).'
+    def dirs = ['fabric', 'neoforge'].collect { loader ->
+        [dir: file("${loader}/${propwashRunDirs.serverSmoke}"), port: propwashServerPorts[loader], task: ":${loader}:runServerSmoke".toString()]
+    }
+    outputs.upToDateWhen { false }
+    doLast {
+        def planned = gradle.taskGraph.allTasks*.path as Set
+        def used = dirs.findAll { planned.contains(it.task) }
+        (used ?: dirs).each { Map target ->
+            File dir = target.dir
+            int port = target.port
+            if (planned.contains(target.task)) {
+                try {
+                    new ServerSocket(port).close()
+                } catch (IOException e) {
+                    throw new GradleException("Server-Rauchtest: Port ${port} ist belegt (${e.message}); anderen Port mit -PpropwashServerPort=<n> wählen")
+                }
+            }
+            dir.mkdirs()
+            new File(dir, 'eula.txt').setText('eula=true\n', 'UTF-8')
+            boolean normalWorld = project.findProperty('propwashServerWorld') == 'normal'
+            new File(dir, 'server.properties').setText([
+                    'online-mode=false',
+                    "server-port=${port}".toString(),
+                    normalWorld ? 'level-type=minecraft\\:normal' : 'level-type=minecraft\\:flat',
+                    normalWorld ? 'level-seed=1211' : 'generator-settings={"layers"\\:[{"block"\\:"minecraft\\:bedrock","height"\\:1},{"block"\\:"minecraft\\:dirt","height"\\:2},{"block"\\:"minecraft\\:grass_block","height"\\:1}],"biome"\\:"minecraft\\:plains"}',
+                    normalWorld ? 'generate-structures=true' : 'generate-structures=false',
+                    'spawn-protection=16',
+                    'view-distance=6',
+                    'simulation-distance=5',
+                    'sync-chunk-writes=false',
+            ].join('\n') + '\n', 'UTF-8')
+            new File(dir, 'world').deleteDir()
+            logger.lifecycle("prepareServerSmoke: ${project.relativePath(dir)} auf Port ${port}")
+        }
+    }
+}
+
+ext.propwashResultCheck = { Project loaderProject, String loaderName ->
+    [runClientSelftest: [dir: propwashRunDirs.selftest, label: "Selbsttest (${loaderName})"],
+     runClientSmoke   : [dir: propwashRunDirs.smoke, label: "Rauchtest (${loaderName})"],
+     runServerSmoke   : [dir: propwashRunDirs.serverSmoke, label: "Server-Rauchtest (${loaderName})", scanLog: true]].each { taskName, cfg ->
+        loaderProject.tasks.matching { it.name == taskName }.configureEach { task ->
+            def resultFile = loaderProject.file("${cfg.dir}/propwash-selftest-result.txt")
+            def logFile = loaderProject.file("${cfg.dir}/logs/latest.log")
+            task.group = 'propwash'
+            task.doFirst { resultFile.delete() }
+            task.doLast {
+                if (!resultFile.exists()) {
+                    throw new GradleException("${cfg.label}: keine Ergebnisdatei – Spiel abgestürzt oder vorzeitig beendet?")
+                }
+                def result = resultFile.getText('UTF-8').trim()
+                if (!result.startsWith('PASS')) {
+                    throw new GradleException("${cfg.label} fehlgeschlagen: ${result}")
+                }
+                if (cfg.scanLog) {
+                    if (!logFile.exists()) {
+                        throw new GradleException("${cfg.label}: kein logs/latest.log")
+                    }
+                    def bad = logFile.readLines('UTF-8').findAll { line ->
+                        line =~ /\/(ERROR|FATAL)\]/ && !(line =~ /No data fixer registered for (propwash|justmoreparts|camdrones|mobdefense):/) && !line.contains('Parsing error loading recipe propwash:create/device/camdrones/flight_planner') || line.contains('MixinApplyError') || line.contains('InvalidMixinException') ||
+                                line.contains('InvalidInjectionException') || line.contains('Mixin apply failed')
+                    }
+                    if (!bad.isEmpty()) {
+                        throw new GradleException("${cfg.label}: ${bad.size()} Fehlerzeilen im Log, erste: ${bad.first()}")
+                    }
+                }
+                task.logger.lifecycle("${cfg.label}: ${result}")
+            }
+        }
+    }
+}
+
+subprojects {
+    tasks.withType(Test).configureEach {
+        outputs.cacheIf('Tests laufen immer selbst') { false }
+    }
+}

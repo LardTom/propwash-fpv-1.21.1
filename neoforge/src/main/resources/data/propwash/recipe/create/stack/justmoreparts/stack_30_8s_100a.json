@@ -1,0 +1,93 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "propwash:circuit_board"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "id": "justmoreparts:stack_30_8s_100a",
+      "chance": 90
+    },
+    {
+      "id": "propwash:circuit_board",
+      "chance": 6
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 4
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_stack"
+        },
+        {
+          "item": "propwash:circuit_board"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_stack"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_stack"
+        },
+        {
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_stack"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_stack"
+        },
+        {
+          "item": "minecraft:amethyst_shard"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_stack"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_stack"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_stack"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "propwash:incomplete_stack"
+  }
+}

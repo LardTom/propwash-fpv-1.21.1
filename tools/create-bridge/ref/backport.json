@@ -1,0 +1,1719 @@
+{
+ "_quelle": "Quell-Repos zu den Commits unten, Auswahl laut Backport-Plan Kapitel 3 (bis sync/content.json); items = Item-Definitionen assets/<ns>/items/*.json, recipes = normale Rezepte mit Ergebnis, advancements = Fortschritte, die Rezepte freischalten",
+ "sources": {
+  "propwash": "bba73caea68fc1957a286510c6458a68647a7c8e",
+  "justmoreparts": "70da15dbf8cb9b029f493d9a91ae162874e9c227",
+  "camdrones": "b807ab24fa2b86af30277c97ad715e2299068a60",
+  "mobdefense": "6b9b90e0e77b0712a21b14eb10fffdfa6e50d0bb"
+ },
+ "items": [
+  "camdrones:cam_link_pro",
+  "camdrones:cine_frame",
+  "camdrones:flight_planner",
+  "camdrones:fold_15",
+  "camdrones:gimbal_cine",
+  "camdrones:m4114_320",
+  "camdrones:nav_fc_pro",
+  "camdrones:smart_6s_8560_hv",
+  "justmoreparts:b8s_2200",
+  "justmoreparts:b8s_5000",
+  "justmoreparts:digital_lr",
+  "justmoreparts:lr_7_deadcat",
+  "justmoreparts:m2807_1100",
+  "justmoreparts:m4214_400",
+  "justmoreparts:p178_40_2b_cfn",
+  "justmoreparts:p330_60_3b_cfn",
+  "justmoreparts:stack_30_8s_100a",
+  "justmoreparts:xclass_13_h",
+  "mobdefense:dispenser_mount",
+  "propwash:aio_20",
+  "propwash:aio_whoop",
+  "propwash:analog_nano",
+  "propwash:analog_race",
+  "propwash:b1s_300_hv",
+  "propwash:b4s_650",
+  "propwash:b6s_1100",
+  "propwash:b6s_1300",
+  "propwash:b6s_4000_lion",
+  "propwash:bando_map",
+  "propwash:battery_charger",
+  "propwash:carbon_plate",
+  "propwash:cinewhoop_3",
+  "propwash:circuit_board",
+  "propwash:copper_coil",
+  "propwash:copper_nugget",
+  "propwash:course_tool",
+  "propwash:creative_fc",
+  "propwash:creative_rx_block",
+  "propwash:digital_hd",
+  "propwash:digital_lite",
+  "propwash:dive_cube",
+  "propwash:drone",
+  "propwash:drone_block_barrier",
+  "propwash:drone_pass_barrier",
+  "propwash:drone_workbench",
+  "propwash:freeform_gate",
+  "propwash:freestyle_5",
+  "propwash:gate_large",
+  "propwash:gate_medium",
+  "propwash:gate_pole",
+  "propwash:gate_small",
+  "propwash:goggles_analog",
+  "propwash:goggles_creative",
+  "propwash:goggles_digital",
+  "propwash:gripper",
+  "propwash:hd_chip",
+  "propwash:lipo_cell",
+  "propwash:long_range_7",
+  "propwash:m0802_22000",
+  "propwash:m1404_4600",
+  "propwash:m2004_3000",
+  "propwash:m2207_1750",
+  "propwash:m2306_1860",
+  "propwash:m2807_1300",
+  "propwash:p31_3b",
+  "propwash:p31_4b",
+  "propwash:p3_3b",
+  "propwash:p51_29_3b",
+  "propwash:p51_3b",
+  "propwash:p7_2b",
+  "propwash:race_5",
+  "propwash:race_flag",
+  "propwash:remote",
+  "propwash:rx_block",
+  "propwash:signal_repeater",
+  "propwash:slalom_pole",
+  "propwash:stack_30",
+  "propwash:waterproof_spray",
+  "propwash:whoop_65"
+ ],
+ "recipes": {
+  "camdrones:cam_link_compact": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:cam_link_compact"
+  },
+  "camdrones:cam_link_pro": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:cam_link_pro"
+  },
+  "camdrones:cine_frame": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:cine_frame"
+  },
+  "camdrones:compact_fold_frame": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:compact_fold_frame"
+  },
+  "camdrones:flight_planner": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:flight_planner"
+  },
+  "camdrones:fold_15": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:fold_15"
+  },
+  "camdrones:fold_6": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:fold_6"
+  },
+  "camdrones:fold_9": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:fold_9"
+  },
+  "camdrones:gimbal_cine": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:gimbal_cine"
+  },
+  "camdrones:gimbal_compact": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:gimbal_compact"
+  },
+  "camdrones:gimbal_tour": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:gimbal_tour"
+  },
+  "camdrones:landing_pad": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:landing_pad"
+  },
+  "camdrones:lens_24": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:lens_24"
+  },
+  "camdrones:lens_50": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:lens_50"
+  },
+  "camdrones:lens_85": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:lens_85"
+  },
+  "camdrones:m1404_1600": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:m1404_1600"
+  },
+  "camdrones:m2008_500": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:m2008_500"
+  },
+  "camdrones:m4114_320": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:m4114_320"
+  },
+  "camdrones:nav_fc_compact": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:nav_fc_compact"
+  },
+  "camdrones:nav_fc_pro": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:nav_fc_pro"
+  },
+  "camdrones:smart_2s_3850_lion": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:smart_2s_3850_lion"
+  },
+  "camdrones:smart_4s_4240_hv": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:smart_4s_4240_hv"
+  },
+  "camdrones:smart_6s_8560_hv": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:smart_6s_8560_hv"
+  },
+  "camdrones:tour_fold_frame": {
+   "type": "minecraft:crafting_shaped",
+   "result": "camdrones:tour_fold_frame"
+  },
+  "justmoreparts:aio_20_4s_35a": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:aio_20_4s_35a"
+  },
+  "justmoreparts:aio_20_6s_45a": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:aio_20_6s_45a"
+  },
+  "justmoreparts:aio_tp_4s_20a": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:aio_tp_4s_20a"
+  },
+  "justmoreparts:aio_tp_6s_20a": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:aio_tp_6s_20a"
+  },
+  "justmoreparts:aio_whoop_1s_6a": {
+   "type": "minecraft:crafting_shapeless",
+   "result": "justmoreparts:aio_whoop_1s_6a"
+  },
+  "justmoreparts:aio_whoop_2s_12a": {
+   "type": "minecraft:crafting_shapeless",
+   "result": "justmoreparts:aio_whoop_2s_12a"
+  },
+  "justmoreparts:analog_lr_1600": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:analog_lr_1600"
+  },
+  "justmoreparts:analog_race_800": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:analog_race_800"
+  },
+  "justmoreparts:analog_whoop_25mw": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:analog_whoop_25mw"
+  },
+  "justmoreparts:b1s_250_hv": {
+   "type": "minecraft:crafting_shapeless",
+   "result": "justmoreparts:b1s_250_hv"
+  },
+  "justmoreparts:b1s_380_hv": {
+   "type": "minecraft:crafting_shapeless",
+   "result": "justmoreparts:b1s_380_hv"
+  },
+  "justmoreparts:b1s_450_hv": {
+   "type": "minecraft:crafting_shapeless",
+   "result": "justmoreparts:b1s_450_hv"
+  },
+  "justmoreparts:b1s_550_hv": {
+   "type": "minecraft:crafting_shapeless",
+   "result": "justmoreparts:b1s_550_hv"
+  },
+  "justmoreparts:b1s_750_hv": {
+   "type": "minecraft:crafting_shapeless",
+   "result": "justmoreparts:b1s_750_hv"
+  },
+  "justmoreparts:b2s_300_hv": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b2s_300_hv"
+  },
+  "justmoreparts:b2s_450_hv": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b2s_450_hv"
+  },
+  "justmoreparts:b2s_650": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b2s_650"
+  },
+  "justmoreparts:b3s_450": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b3s_450"
+  },
+  "justmoreparts:b3s_650": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b3s_650"
+  },
+  "justmoreparts:b4s_1100": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b4s_1100"
+  },
+  "justmoreparts:b4s_1500": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b4s_1500"
+  },
+  "justmoreparts:b4s_1800": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b4s_1800"
+  },
+  "justmoreparts:b4s_450": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b4s_450"
+  },
+  "justmoreparts:b4s_850": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b4s_850"
+  },
+  "justmoreparts:b6s_1500": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b6s_1500"
+  },
+  "justmoreparts:b6s_1800": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b6s_1800"
+  },
+  "justmoreparts:b6s_2200": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b6s_2200"
+  },
+  "justmoreparts:b6s_3000_lion": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b6s_3000_lion"
+  },
+  "justmoreparts:b6s_3000_ss": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b6s_3000_ss"
+  },
+  "justmoreparts:b6s_4500_lion": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b6s_4500_lion"
+  },
+  "justmoreparts:b6s_5000": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b6s_5000"
+  },
+  "justmoreparts:b6s_550": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b6s_550"
+  },
+  "justmoreparts:b6s_750": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b6s_750"
+  },
+  "justmoreparts:b6s_8400_lion": {
+   "type": "minecraft:crafting_shapeless",
+   "result": "justmoreparts:b6s_8400_lion"
+  },
+  "justmoreparts:b6s_850": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b6s_850"
+  },
+  "justmoreparts:b8s_2200": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b8s_2200"
+  },
+  "justmoreparts:b8s_4500_lion": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b8s_4500_lion"
+  },
+  "justmoreparts:b8s_5000": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b8s_5000"
+  },
+  "justmoreparts:b8s_5000_ss": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:b8s_5000_ss"
+  },
+  "justmoreparts:cw_25_duct": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:cw_25_duct"
+  },
+  "justmoreparts:cw_35_duct": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:cw_35_duct"
+  },
+  "justmoreparts:deadcat_5": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:deadcat_5"
+  },
+  "justmoreparts:digital_hd_pro": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:digital_hd_pro"
+  },
+  "justmoreparts:digital_low_latency": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:digital_low_latency"
+  },
+  "justmoreparts:digital_lr": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:digital_lr"
+  },
+  "justmoreparts:digital_micro": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:digital_micro"
+  },
+  "justmoreparts:fs_5_bash": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:fs_5_bash"
+  },
+  "justmoreparts:fs_5_squashed": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:fs_5_squashed"
+  },
+  "justmoreparts:hframe_5": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:hframe_5"
+  },
+  "justmoreparts:lr_4_x": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:lr_4_x"
+  },
+  "justmoreparts:lr_6_x": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:lr_6_x"
+  },
+  "justmoreparts:lr_7_deadcat": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:lr_7_deadcat"
+  },
+  "justmoreparts:lr_8_x": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:lr_8_x"
+  },
+  "justmoreparts:m0702_23000": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m0702_23000"
+  },
+  "justmoreparts:m0702_27000": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m0702_27000"
+  },
+  "justmoreparts:m0702_30000": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m0702_30000"
+  },
+  "justmoreparts:m0702_35000": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m0702_35000"
+  },
+  "justmoreparts:m0802_15500": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m0802_15500"
+  },
+  "justmoreparts:m0802_19000": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m0802_19000"
+  },
+  "justmoreparts:m0802_27200": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m0802_27200"
+  },
+  "justmoreparts:m1102_13500": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m1102_13500"
+  },
+  "justmoreparts:m1102_18000": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m1102_18000"
+  },
+  "justmoreparts:m1103_11000": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m1103_11000"
+  },
+  "justmoreparts:m1103_8000": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m1103_8000"
+  },
+  "justmoreparts:m12025_11500": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m12025_11500"
+  },
+  "justmoreparts:m12025_5500": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m12025_5500"
+  },
+  "justmoreparts:m1404_2750": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m1404_2750"
+  },
+  "justmoreparts:m1404_3800": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m1404_3800"
+  },
+  "justmoreparts:m1505_2500": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m1505_2500"
+  },
+  "justmoreparts:m1505_3600": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m1505_3600"
+  },
+  "justmoreparts:m2004_1700": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m2004_1700"
+  },
+  "justmoreparts:m22075_1850": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m22075_1850"
+  },
+  "justmoreparts:m22075_2700": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m22075_2700"
+  },
+  "justmoreparts:m2207_1500": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m2207_1500"
+  },
+  "justmoreparts:m2207_1950": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m2207_1950"
+  },
+  "justmoreparts:m2207_2550": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m2207_2550"
+  },
+  "justmoreparts:m23065_2020": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m23065_2020"
+  },
+  "justmoreparts:m23065_2450": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m23065_2450"
+  },
+  "justmoreparts:m2507_1500": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m2507_1500"
+  },
+  "justmoreparts:m2507_1800": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m2507_1800"
+  },
+  "justmoreparts:m28065_1050": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m28065_1050"
+  },
+  "justmoreparts:m28065_1300": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m28065_1300"
+  },
+  "justmoreparts:m2807_1100": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m2807_1100"
+  },
+  "justmoreparts:m2807_1500": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m2807_1500"
+  },
+  "justmoreparts:m3115_1050": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m3115_1050"
+  },
+  "justmoreparts:m3115_640": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m3115_640"
+  },
+  "justmoreparts:m3115_900": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m3115_900"
+  },
+  "justmoreparts:m4214_330": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m4214_330"
+  },
+  "justmoreparts:m4214_400": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m4214_400"
+  },
+  "justmoreparts:m4214_530": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:m4214_530"
+  },
+  "justmoreparts:p102_25_2b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p102_25_2b_pc"
+  },
+  "justmoreparts:p102_30_3b_gfn": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p102_30_3b_gfn"
+  },
+  "justmoreparts:p130_35_4b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p130_35_4b_pc"
+  },
+  "justmoreparts:p130_36_3b_bi": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p130_36_3b_bi"
+  },
+  "justmoreparts:p130_40_2b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p130_40_2b_pc"
+  },
+  "justmoreparts:p130_41_3b_soft": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p130_41_3b_soft"
+  },
+  "justmoreparts:p130_46_3b_hard": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p130_46_3b_hard"
+  },
+  "justmoreparts:p130_50_3b_gfn": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p130_50_3b_gfn"
+  },
+  "justmoreparts:p152_33_3b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p152_33_3b_pc"
+  },
+  "justmoreparts:p152_40_2b_gfn": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p152_40_2b_gfn"
+  },
+  "justmoreparts:p178_35_3b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p178_35_3b_pc"
+  },
+  "justmoreparts:p178_40_2b_cfn": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p178_40_2b_cfn"
+  },
+  "justmoreparts:p178_45_3b_gfn": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p178_45_3b_gfn"
+  },
+  "justmoreparts:p203_40_3b_gfn": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p203_40_3b_gfn"
+  },
+  "justmoreparts:p203_45_2b_cfn": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p203_45_2b_cfn"
+  },
+  "justmoreparts:p254_45_3b_cfn": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p254_45_3b_cfn"
+  },
+  "justmoreparts:p254_50_2b_carbon": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p254_50_2b_carbon"
+  },
+  "justmoreparts:p305_60_2b_cfn": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p305_60_2b_cfn"
+  },
+  "justmoreparts:p31_12_4b_hard": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p31_12_4b_hard"
+  },
+  "justmoreparts:p31_14_3b_bi": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p31_14_3b_bi"
+  },
+  "justmoreparts:p31_16_2b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p31_16_2b_pc"
+  },
+  "justmoreparts:p330_60_3b_cfn": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p330_60_3b_cfn"
+  },
+  "justmoreparts:p330_70_2b_carbon": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p330_70_2b_carbon"
+  },
+  "justmoreparts:p40_14_5b_soft": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p40_14_5b_soft"
+  },
+  "justmoreparts:p40_15_4b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p40_15_4b_pc"
+  },
+  "justmoreparts:p40_17_3b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p40_17_3b_pc"
+  },
+  "justmoreparts:p40_20_2b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p40_20_2b_pc"
+  },
+  "justmoreparts:p45_17_4b_bi": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p45_17_4b_bi"
+  },
+  "justmoreparts:p45_19_3b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p45_19_3b_pc"
+  },
+  "justmoreparts:p51_18_4b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p51_18_4b_pc"
+  },
+  "justmoreparts:p51_20_3b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p51_20_3b_pc"
+  },
+  "justmoreparts:p65_22_4b_bi": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p65_22_4b_bi"
+  },
+  "justmoreparts:p65_25_3b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p65_25_3b_pc"
+  },
+  "justmoreparts:p76_24_5b_pc_duct": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p76_24_5b_pc_duct"
+  },
+  "justmoreparts:p76_25_3b_hard": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p76_25_3b_hard"
+  },
+  "justmoreparts:p76_30_2b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p76_30_2b_pc"
+  },
+  "justmoreparts:p89_25_5b_pc_duct": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p89_25_5b_pc_duct"
+  },
+  "justmoreparts:p89_30_3b_pc": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:p89_30_3b_pc"
+  },
+  "justmoreparts:race_5_stretched": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:race_5_stretched"
+  },
+  "justmoreparts:stack_20_6s_40a": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:stack_20_6s_40a"
+  },
+  "justmoreparts:stack_30_4s_55a": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:stack_30_4s_55a"
+  },
+  "justmoreparts:stack_30_6s_60a": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:stack_30_6s_60a"
+  },
+  "justmoreparts:stack_30_6s_80a": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:stack_30_6s_80a"
+  },
+  "justmoreparts:stack_30_8s_100a": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:stack_30_8s_100a"
+  },
+  "justmoreparts:stack_30_8s_65a": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:stack_30_8s_65a"
+  },
+  "justmoreparts:tp_25_x": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:tp_25_x"
+  },
+  "justmoreparts:tp_2_x": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:tp_2_x"
+  },
+  "justmoreparts:tp_35_stretched": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:tp_35_stretched"
+  },
+  "justmoreparts:tp_3_x": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:tp_3_x"
+  },
+  "justmoreparts:whoop_65_lite": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:whoop_65_lite"
+  },
+  "justmoreparts:whoop_75_duct": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:whoop_75_duct"
+  },
+  "justmoreparts:whoop_85_duct": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:whoop_85_duct"
+  },
+  "justmoreparts:xclass_10": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:xclass_10"
+  },
+  "justmoreparts:xclass_12": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:xclass_12"
+  },
+  "justmoreparts:xclass_13": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:xclass_13"
+  },
+  "justmoreparts:xclass_13_h": {
+   "type": "minecraft:crafting_shaped",
+   "result": "justmoreparts:xclass_13_h"
+  },
+  "mobdefense:dispenser_mount": {
+   "type": "minecraft:crafting_shaped",
+   "result": "mobdefense:dispenser_mount"
+  },
+  "mobdefense:rocket_booster": {
+   "type": "minecraft:crafting_shaped",
+   "result": "mobdefense:rocket_booster"
+  },
+  "mobdefense:spear_mount": {
+   "type": "minecraft:crafting_shaped",
+   "result": "mobdefense:spear_mount"
+  },
+  "propwash:action_cam_flashback": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:action_cam_flashback"
+  },
+  "propwash:action_cam_heavy": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:action_cam_heavy"
+  },
+  "propwash:action_cam_light": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:action_cam_light"
+  },
+  "propwash:aio_20": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:aio_20"
+  },
+  "propwash:aio_whoop": {
+   "type": "minecraft:crafting_shapeless",
+   "result": "propwash:aio_whoop"
+  },
+  "propwash:analog_nano": {
+   "type": "minecraft:crafting_shapeless",
+   "result": "propwash:analog_nano"
+  },
+  "propwash:analog_race": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:analog_race"
+  },
+  "propwash:b1s_300_hv": {
+   "type": "minecraft:crafting_shapeless",
+   "result": "propwash:b1s_300_hv"
+  },
+  "propwash:b4s_650": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:b4s_650"
+  },
+  "propwash:b6s_1100": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:b6s_1100"
+  },
+  "propwash:b6s_1300": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:b6s_1300"
+  },
+  "propwash:b6s_4000_lion": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:b6s_4000_lion"
+  },
+  "propwash:battery_charger": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:battery_charger"
+  },
+  "propwash:carbon_plate": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:carbon_plate"
+  },
+  "propwash:cinewhoop_3": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:cinewhoop_3"
+  },
+  "propwash:circuit_board": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:circuit_board"
+  },
+  "propwash:copper_coil": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:copper_coil"
+  },
+  "propwash:copper_nugget": {
+   "type": "minecraft:crafting_shapeless",
+   "result": "propwash:copper_nugget"
+  },
+  "propwash:course_tool": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:course_tool"
+  },
+  "propwash:digital_hd": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:digital_hd"
+  },
+  "propwash:digital_lite": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:digital_lite"
+  },
+  "propwash:dive_cube": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:dive_cube"
+  },
+  "propwash:drone_workbench": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:drone_workbench"
+  },
+  "propwash:freeform_gate": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:freeform_gate"
+  },
+  "propwash:freestyle_5": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:freestyle_5"
+  },
+  "propwash:gate_large": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:gate_large"
+  },
+  "propwash:gate_medium": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:gate_medium"
+  },
+  "propwash:gate_pole": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:gate_pole"
+  },
+  "propwash:gate_small": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:gate_small"
+  },
+  "propwash:goggles_analog": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:goggles_analog"
+  },
+  "propwash:goggles_digital": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:goggles_digital"
+  },
+  "propwash:gripper": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:gripper"
+  },
+  "propwash:hd_chip": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:hd_chip"
+  },
+  "propwash:led_strip": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:led_strip"
+  },
+  "propwash:lipo_cell": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:lipo_cell"
+  },
+  "propwash:long_range_7": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:long_range_7"
+  },
+  "propwash:m0802_22000": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:m0802_22000"
+  },
+  "propwash:m1404_4600": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:m1404_4600"
+  },
+  "propwash:m2004_3000": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:m2004_3000"
+  },
+  "propwash:m2207_1750": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:m2207_1750"
+  },
+  "propwash:m2306_1860": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:m2306_1860"
+  },
+  "propwash:m2807_1300": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:m2807_1300"
+  },
+  "propwash:p31_3b": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:p31_3b"
+  },
+  "propwash:p31_4b": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:p31_4b"
+  },
+  "propwash:p3_3b": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:p3_3b"
+  },
+  "propwash:p51_29_3b": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:p51_29_3b"
+  },
+  "propwash:p51_3b": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:p51_3b"
+  },
+  "propwash:p7_2b": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:p7_2b"
+  },
+  "propwash:race_5": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:race_5"
+  },
+  "propwash:race_flag": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:race_flag"
+  },
+  "propwash:remote": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:remote"
+  },
+  "propwash:rx_block": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:rx_block"
+  },
+  "propwash:signal_repeater": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:signal_repeater"
+  },
+  "propwash:slalom_pole": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:slalom_pole"
+  },
+  "propwash:special/prop_repair": {
+   "type": "propwash:prop_repair",
+   "result": null
+  },
+  "propwash:special/waterproof_coating": {
+   "type": "propwash:waterproof_coating",
+   "result": null
+  },
+  "propwash:stack_30": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:stack_30"
+  },
+  "propwash:waterproof_spray": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:waterproof_spray"
+  },
+  "propwash:whoop_65": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:whoop_65"
+  },
+  "propwash:zone_marker": {
+   "type": "minecraft:crafting_shaped",
+   "result": "propwash:zone_marker"
+  }
+ },
+ "advancements": {
+  "camdrones:recipes/accessory/gimbal_cine": [
+   "camdrones:gimbal_cine"
+  ],
+  "camdrones:recipes/accessory/gimbal_compact": [
+   "camdrones:gimbal_compact"
+  ],
+  "camdrones:recipes/accessory/gimbal_tour": [
+   "camdrones:gimbal_tour"
+  ],
+  "camdrones:recipes/battery/smart_2s_3850_lion": [
+   "camdrones:smart_2s_3850_lion"
+  ],
+  "camdrones:recipes/battery/smart_4s_4240_hv": [
+   "camdrones:smart_4s_4240_hv"
+  ],
+  "camdrones:recipes/battery/smart_6s_8560_hv": [
+   "camdrones:smart_6s_8560_hv"
+  ],
+  "camdrones:recipes/frame/cine_frame": [
+   "camdrones:cine_frame"
+  ],
+  "camdrones:recipes/frame/compact_fold_frame": [
+   "camdrones:compact_fold_frame"
+  ],
+  "camdrones:recipes/frame/tour_fold_frame": [
+   "camdrones:tour_fold_frame"
+  ],
+  "camdrones:recipes/lens/lens_24": [
+   "camdrones:lens_24"
+  ],
+  "camdrones:recipes/lens/lens_50": [
+   "camdrones:lens_50"
+  ],
+  "camdrones:recipes/lens/lens_85": [
+   "camdrones:lens_85"
+  ],
+  "camdrones:recipes/motor/m1404_1600": [
+   "camdrones:m1404_1600"
+  ],
+  "camdrones:recipes/motor/m2008_500": [
+   "camdrones:m2008_500"
+  ],
+  "camdrones:recipes/motor/m4114_320": [
+   "camdrones:m4114_320"
+  ],
+  "camdrones:recipes/prop/fold_15": [
+   "camdrones:fold_15"
+  ],
+  "camdrones:recipes/prop/fold_6": [
+   "camdrones:fold_6"
+  ],
+  "camdrones:recipes/prop/fold_9": [
+   "camdrones:fold_9"
+  ],
+  "camdrones:recipes/stack/nav_fc_compact": [
+   "camdrones:nav_fc_compact"
+  ],
+  "camdrones:recipes/stack/nav_fc_pro": [
+   "camdrones:nav_fc_pro"
+  ],
+  "camdrones:recipes/tools/flight_planner": [
+   "camdrones:flight_planner"
+  ],
+  "camdrones:recipes/tools/landing_pad": [
+   "camdrones:landing_pad"
+  ],
+  "camdrones:recipes/video/cam_link_compact": [
+   "camdrones:cam_link_compact"
+  ],
+  "camdrones:recipes/video/cam_link_pro": [
+   "camdrones:cam_link_pro"
+  ],
+  "justmoreparts:recipes/battery/b1s_250_hv": [
+   "justmoreparts:b1s_250_hv"
+  ],
+  "justmoreparts:recipes/battery/b1s_380_hv": [
+   "justmoreparts:b1s_380_hv"
+  ],
+  "justmoreparts:recipes/battery/b1s_450_hv": [
+   "justmoreparts:b1s_450_hv"
+  ],
+  "justmoreparts:recipes/battery/b1s_550_hv": [
+   "justmoreparts:b1s_550_hv"
+  ],
+  "justmoreparts:recipes/battery/b1s_750_hv": [
+   "justmoreparts:b1s_750_hv"
+  ],
+  "justmoreparts:recipes/battery/b2s_300_hv": [
+   "justmoreparts:b2s_300_hv"
+  ],
+  "justmoreparts:recipes/battery/b2s_450_hv": [
+   "justmoreparts:b2s_450_hv"
+  ],
+  "justmoreparts:recipes/battery/b2s_650": [
+   "justmoreparts:b2s_650"
+  ],
+  "justmoreparts:recipes/battery/b3s_450": [
+   "justmoreparts:b3s_450"
+  ],
+  "justmoreparts:recipes/battery/b3s_650": [
+   "justmoreparts:b3s_650"
+  ],
+  "justmoreparts:recipes/battery/b4s_1100": [
+   "justmoreparts:b4s_1100"
+  ],
+  "justmoreparts:recipes/battery/b4s_1500": [
+   "justmoreparts:b4s_1500"
+  ],
+  "justmoreparts:recipes/battery/b4s_1800": [
+   "justmoreparts:b4s_1800"
+  ],
+  "justmoreparts:recipes/battery/b4s_450": [
+   "justmoreparts:b4s_450"
+  ],
+  "justmoreparts:recipes/battery/b4s_850": [
+   "justmoreparts:b4s_850"
+  ],
+  "justmoreparts:recipes/battery/b6s_1500": [
+   "justmoreparts:b6s_1500"
+  ],
+  "justmoreparts:recipes/battery/b6s_1800": [
+   "justmoreparts:b6s_1800"
+  ],
+  "justmoreparts:recipes/battery/b6s_2200": [
+   "justmoreparts:b6s_2200"
+  ],
+  "justmoreparts:recipes/battery/b6s_3000_lion": [
+   "justmoreparts:b6s_3000_lion"
+  ],
+  "justmoreparts:recipes/battery/b6s_3000_ss": [
+   "justmoreparts:b6s_3000_ss"
+  ],
+  "justmoreparts:recipes/battery/b6s_4500_lion": [
+   "justmoreparts:b6s_4500_lion"
+  ],
+  "justmoreparts:recipes/battery/b6s_5000": [
+   "justmoreparts:b6s_5000"
+  ],
+  "justmoreparts:recipes/battery/b6s_550": [
+   "justmoreparts:b6s_550"
+  ],
+  "justmoreparts:recipes/battery/b6s_750": [
+   "justmoreparts:b6s_750"
+  ],
+  "justmoreparts:recipes/battery/b6s_8400_lion": [
+   "justmoreparts:b6s_8400_lion"
+  ],
+  "justmoreparts:recipes/battery/b6s_850": [
+   "justmoreparts:b6s_850"
+  ],
+  "justmoreparts:recipes/battery/b8s_2200": [
+   "justmoreparts:b8s_2200"
+  ],
+  "justmoreparts:recipes/battery/b8s_4500_lion": [
+   "justmoreparts:b8s_4500_lion"
+  ],
+  "justmoreparts:recipes/battery/b8s_5000": [
+   "justmoreparts:b8s_5000"
+  ],
+  "justmoreparts:recipes/battery/b8s_5000_ss": [
+   "justmoreparts:b8s_5000_ss"
+  ],
+  "justmoreparts:recipes/frame/cw_25_duct": [
+   "justmoreparts:cw_25_duct"
+  ],
+  "justmoreparts:recipes/frame/cw_35_duct": [
+   "justmoreparts:cw_35_duct"
+  ],
+  "justmoreparts:recipes/frame/deadcat_5": [
+   "justmoreparts:deadcat_5"
+  ],
+  "justmoreparts:recipes/frame/fs_5_bash": [
+   "justmoreparts:fs_5_bash"
+  ],
+  "justmoreparts:recipes/frame/fs_5_squashed": [
+   "justmoreparts:fs_5_squashed"
+  ],
+  "justmoreparts:recipes/frame/hframe_5": [
+   "justmoreparts:hframe_5"
+  ],
+  "justmoreparts:recipes/frame/lr_4_x": [
+   "justmoreparts:lr_4_x"
+  ],
+  "justmoreparts:recipes/frame/lr_6_x": [
+   "justmoreparts:lr_6_x"
+  ],
+  "justmoreparts:recipes/frame/lr_7_deadcat": [
+   "justmoreparts:lr_7_deadcat"
+  ],
+  "justmoreparts:recipes/frame/lr_8_x": [
+   "justmoreparts:lr_8_x"
+  ],
+  "justmoreparts:recipes/frame/race_5_stretched": [
+   "justmoreparts:race_5_stretched"
+  ],
+  "justmoreparts:recipes/frame/tp_25_x": [
+   "justmoreparts:tp_25_x"
+  ],
+  "justmoreparts:recipes/frame/tp_2_x": [
+   "justmoreparts:tp_2_x"
+  ],
+  "justmoreparts:recipes/frame/tp_35_stretched": [
+   "justmoreparts:tp_35_stretched"
+  ],
+  "justmoreparts:recipes/frame/tp_3_x": [
+   "justmoreparts:tp_3_x"
+  ],
+  "justmoreparts:recipes/frame/whoop_65_lite": [
+   "justmoreparts:whoop_65_lite"
+  ],
+  "justmoreparts:recipes/frame/whoop_75_duct": [
+   "justmoreparts:whoop_75_duct"
+  ],
+  "justmoreparts:recipes/frame/whoop_85_duct": [
+   "justmoreparts:whoop_85_duct"
+  ],
+  "justmoreparts:recipes/frame/xclass_10": [
+   "justmoreparts:xclass_10"
+  ],
+  "justmoreparts:recipes/frame/xclass_12": [
+   "justmoreparts:xclass_12"
+  ],
+  "justmoreparts:recipes/frame/xclass_13": [
+   "justmoreparts:xclass_13"
+  ],
+  "justmoreparts:recipes/frame/xclass_13_h": [
+   "justmoreparts:xclass_13_h"
+  ],
+  "justmoreparts:recipes/motor/m0702_23000": [
+   "justmoreparts:m0702_23000"
+  ],
+  "justmoreparts:recipes/motor/m0702_27000": [
+   "justmoreparts:m0702_27000"
+  ],
+  "justmoreparts:recipes/motor/m0702_30000": [
+   "justmoreparts:m0702_30000"
+  ],
+  "justmoreparts:recipes/motor/m0702_35000": [
+   "justmoreparts:m0702_35000"
+  ],
+  "justmoreparts:recipes/motor/m0802_15500": [
+   "justmoreparts:m0802_15500"
+  ],
+  "justmoreparts:recipes/motor/m0802_19000": [
+   "justmoreparts:m0802_19000"
+  ],
+  "justmoreparts:recipes/motor/m0802_27200": [
+   "justmoreparts:m0802_27200"
+  ],
+  "justmoreparts:recipes/motor/m1102_13500": [
+   "justmoreparts:m1102_13500"
+  ],
+  "justmoreparts:recipes/motor/m1102_18000": [
+   "justmoreparts:m1102_18000"
+  ],
+  "justmoreparts:recipes/motor/m1103_11000": [
+   "justmoreparts:m1103_11000"
+  ],
+  "justmoreparts:recipes/motor/m1103_8000": [
+   "justmoreparts:m1103_8000"
+  ],
+  "justmoreparts:recipes/motor/m12025_11500": [
+   "justmoreparts:m12025_11500"
+  ],
+  "justmoreparts:recipes/motor/m12025_5500": [
+   "justmoreparts:m12025_5500"
+  ],
+  "justmoreparts:recipes/motor/m1404_2750": [
+   "justmoreparts:m1404_2750"
+  ],
+  "justmoreparts:recipes/motor/m1404_3800": [
+   "justmoreparts:m1404_3800"
+  ],
+  "justmoreparts:recipes/motor/m1505_2500": [
+   "justmoreparts:m1505_2500"
+  ],
+  "justmoreparts:recipes/motor/m1505_3600": [
+   "justmoreparts:m1505_3600"
+  ],
+  "justmoreparts:recipes/motor/m2004_1700": [
+   "justmoreparts:m2004_1700"
+  ],
+  "justmoreparts:recipes/motor/m22075_1850": [
+   "justmoreparts:m22075_1850"
+  ],
+  "justmoreparts:recipes/motor/m22075_2700": [
+   "justmoreparts:m22075_2700"
+  ],
+  "justmoreparts:recipes/motor/m2207_1500": [
+   "justmoreparts:m2207_1500"
+  ],
+  "justmoreparts:recipes/motor/m2207_1950": [
+   "justmoreparts:m2207_1950"
+  ],
+  "justmoreparts:recipes/motor/m2207_2550": [
+   "justmoreparts:m2207_2550"
+  ],
+  "justmoreparts:recipes/motor/m23065_2020": [
+   "justmoreparts:m23065_2020"
+  ],
+  "justmoreparts:recipes/motor/m23065_2450": [
+   "justmoreparts:m23065_2450"
+  ],
+  "justmoreparts:recipes/motor/m2507_1500": [
+   "justmoreparts:m2507_1500"
+  ],
+  "justmoreparts:recipes/motor/m2507_1800": [
+   "justmoreparts:m2507_1800"
+  ],
+  "justmoreparts:recipes/motor/m28065_1050": [
+   "justmoreparts:m28065_1050"
+  ],
+  "justmoreparts:recipes/motor/m28065_1300": [
+   "justmoreparts:m28065_1300"
+  ],
+  "justmoreparts:recipes/motor/m2807_1100": [
+   "justmoreparts:m2807_1100"
+  ],
+  "justmoreparts:recipes/motor/m2807_1500": [
+   "justmoreparts:m2807_1500"
+  ],
+  "justmoreparts:recipes/motor/m3115_1050": [
+   "justmoreparts:m3115_1050"
+  ],
+  "justmoreparts:recipes/motor/m3115_640": [
+   "justmoreparts:m3115_640"
+  ],
+  "justmoreparts:recipes/motor/m3115_900": [
+   "justmoreparts:m3115_900"
+  ],
+  "justmoreparts:recipes/motor/m4214_330": [
+   "justmoreparts:m4214_330"
+  ],
+  "justmoreparts:recipes/motor/m4214_400": [
+   "justmoreparts:m4214_400"
+  ],
+  "justmoreparts:recipes/motor/m4214_530": [
+   "justmoreparts:m4214_530"
+  ],
+  "justmoreparts:recipes/prop/p102_25_2b_pc": [
+   "justmoreparts:p102_25_2b_pc"
+  ],
+  "justmoreparts:recipes/prop/p102_30_3b_gfn": [
+   "justmoreparts:p102_30_3b_gfn"
+  ],
+  "justmoreparts:recipes/prop/p130_35_4b_pc": [
+   "justmoreparts:p130_35_4b_pc"
+  ],
+  "justmoreparts:recipes/prop/p130_36_3b_bi": [
+   "justmoreparts:p130_36_3b_bi"
+  ],
+  "justmoreparts:recipes/prop/p130_40_2b_pc": [
+   "justmoreparts:p130_40_2b_pc"
+  ],
+  "justmoreparts:recipes/prop/p130_41_3b_soft": [
+   "justmoreparts:p130_41_3b_soft"
+  ],
+  "justmoreparts:recipes/prop/p130_46_3b_hard": [
+   "justmoreparts:p130_46_3b_hard"
+  ],
+  "justmoreparts:recipes/prop/p130_50_3b_gfn": [
+   "justmoreparts:p130_50_3b_gfn"
+  ],
+  "justmoreparts:recipes/prop/p152_33_3b_pc": [
+   "justmoreparts:p152_33_3b_pc"
+  ],
+  "justmoreparts:recipes/prop/p152_40_2b_gfn": [
+   "justmoreparts:p152_40_2b_gfn"
+  ],
+  "justmoreparts:recipes/prop/p178_35_3b_pc": [
+   "justmoreparts:p178_35_3b_pc"
+  ],
+  "justmoreparts:recipes/prop/p178_40_2b_cfn": [
+   "justmoreparts:p178_40_2b_cfn"
+  ],
+  "justmoreparts:recipes/prop/p178_45_3b_gfn": [
+   "justmoreparts:p178_45_3b_gfn"
+  ],
+  "justmoreparts:recipes/prop/p203_40_3b_gfn": [
+   "justmoreparts:p203_40_3b_gfn"
+  ],
+  "justmoreparts:recipes/prop/p203_45_2b_cfn": [
+   "justmoreparts:p203_45_2b_cfn"
+  ],
+  "justmoreparts:recipes/prop/p254_45_3b_cfn": [
+   "justmoreparts:p254_45_3b_cfn"
+  ],
+  "justmoreparts:recipes/prop/p254_50_2b_carbon": [
+   "justmoreparts:p254_50_2b_carbon"
+  ],
+  "justmoreparts:recipes/prop/p305_60_2b_cfn": [
+   "justmoreparts:p305_60_2b_cfn"
+  ],
+  "justmoreparts:recipes/prop/p31_12_4b_hard": [
+   "justmoreparts:p31_12_4b_hard"
+  ],
+  "justmoreparts:recipes/prop/p31_14_3b_bi": [
+   "justmoreparts:p31_14_3b_bi"
+  ],
+  "justmoreparts:recipes/prop/p31_16_2b_pc": [
+   "justmoreparts:p31_16_2b_pc"
+  ],
+  "justmoreparts:recipes/prop/p330_60_3b_cfn": [
+   "justmoreparts:p330_60_3b_cfn"
+  ],
+  "justmoreparts:recipes/prop/p330_70_2b_carbon": [
+   "justmoreparts:p330_70_2b_carbon"
+  ],
+  "justmoreparts:recipes/prop/p40_14_5b_soft": [
+   "justmoreparts:p40_14_5b_soft"
+  ],
+  "justmoreparts:recipes/prop/p40_15_4b_pc": [
+   "justmoreparts:p40_15_4b_pc"
+  ],
+  "justmoreparts:recipes/prop/p40_17_3b_pc": [
+   "justmoreparts:p40_17_3b_pc"
+  ],
+  "justmoreparts:recipes/prop/p40_20_2b_pc": [
+   "justmoreparts:p40_20_2b_pc"
+  ],
+  "justmoreparts:recipes/prop/p45_17_4b_bi": [
+   "justmoreparts:p45_17_4b_bi"
+  ],
+  "justmoreparts:recipes/prop/p45_19_3b_pc": [
+   "justmoreparts:p45_19_3b_pc"
+  ],
+  "justmoreparts:recipes/prop/p51_18_4b_pc": [
+   "justmoreparts:p51_18_4b_pc"
+  ],
+  "justmoreparts:recipes/prop/p51_20_3b_pc": [
+   "justmoreparts:p51_20_3b_pc"
+  ],
+  "justmoreparts:recipes/prop/p65_22_4b_bi": [
+   "justmoreparts:p65_22_4b_bi"
+  ],
+  "justmoreparts:recipes/prop/p65_25_3b_pc": [
+   "justmoreparts:p65_25_3b_pc"
+  ],
+  "justmoreparts:recipes/prop/p76_24_5b_pc_duct": [
+   "justmoreparts:p76_24_5b_pc_duct"
+  ],
+  "justmoreparts:recipes/prop/p76_25_3b_hard": [
+   "justmoreparts:p76_25_3b_hard"
+  ],
+  "justmoreparts:recipes/prop/p76_30_2b_pc": [
+   "justmoreparts:p76_30_2b_pc"
+  ],
+  "justmoreparts:recipes/prop/p89_25_5b_pc_duct": [
+   "justmoreparts:p89_25_5b_pc_duct"
+  ],
+  "justmoreparts:recipes/prop/p89_30_3b_pc": [
+   "justmoreparts:p89_30_3b_pc"
+  ],
+  "justmoreparts:recipes/stack/aio_20_4s_35a": [
+   "justmoreparts:aio_20_4s_35a"
+  ],
+  "justmoreparts:recipes/stack/aio_20_6s_45a": [
+   "justmoreparts:aio_20_6s_45a"
+  ],
+  "justmoreparts:recipes/stack/aio_tp_4s_20a": [
+   "justmoreparts:aio_tp_4s_20a"
+  ],
+  "justmoreparts:recipes/stack/aio_tp_6s_20a": [
+   "justmoreparts:aio_tp_6s_20a"
+  ],
+  "justmoreparts:recipes/stack/aio_whoop_1s_6a": [
+   "justmoreparts:aio_whoop_1s_6a"
+  ],
+  "justmoreparts:recipes/stack/aio_whoop_2s_12a": [
+   "justmoreparts:aio_whoop_2s_12a"
+  ],
+  "justmoreparts:recipes/stack/stack_20_6s_40a": [
+   "justmoreparts:stack_20_6s_40a"
+  ],
+  "justmoreparts:recipes/stack/stack_30_4s_55a": [
+   "justmoreparts:stack_30_4s_55a"
+  ],
+  "justmoreparts:recipes/stack/stack_30_6s_60a": [
+   "justmoreparts:stack_30_6s_60a"
+  ],
+  "justmoreparts:recipes/stack/stack_30_6s_80a": [
+   "justmoreparts:stack_30_6s_80a"
+  ],
+  "justmoreparts:recipes/stack/stack_30_8s_100a": [
+   "justmoreparts:stack_30_8s_100a"
+  ],
+  "justmoreparts:recipes/stack/stack_30_8s_65a": [
+   "justmoreparts:stack_30_8s_65a"
+  ],
+  "justmoreparts:recipes/video/analog_lr_1600": [
+   "justmoreparts:analog_lr_1600"
+  ],
+  "justmoreparts:recipes/video/analog_race_800": [
+   "justmoreparts:analog_race_800"
+  ],
+  "justmoreparts:recipes/video/analog_whoop_25mw": [
+   "justmoreparts:analog_whoop_25mw"
+  ],
+  "justmoreparts:recipes/video/digital_hd_pro": [
+   "justmoreparts:digital_hd_pro"
+  ],
+  "justmoreparts:recipes/video/digital_low_latency": [
+   "justmoreparts:digital_low_latency"
+  ],
+  "justmoreparts:recipes/video/digital_lr": [
+   "justmoreparts:digital_lr"
+  ],
+  "justmoreparts:recipes/video/digital_micro": [
+   "justmoreparts:digital_micro"
+  ],
+  "mobdefense:recipes/tools/dispenser_mount": [
+   "mobdefense:dispenser_mount"
+  ],
+  "mobdefense:recipes/tools/rocket_booster": [
+   "mobdefense:rocket_booster"
+  ],
+  "mobdefense:recipes/tools/spear_mount": [
+   "mobdefense:spear_mount"
+  ],
+  "propwash:recipes/building_blocks/dive_cube": [
+   "propwash:dive_cube"
+  ],
+  "propwash:recipes/building_blocks/freeform_gate": [
+   "propwash:freeform_gate"
+  ],
+  "propwash:recipes/building_blocks/gate_large": [
+   "propwash:gate_large"
+  ],
+  "propwash:recipes/building_blocks/gate_medium": [
+   "propwash:gate_medium"
+  ],
+  "propwash:recipes/building_blocks/gate_pole": [
+   "propwash:gate_pole"
+  ],
+  "propwash:recipes/building_blocks/gate_small": [
+   "propwash:gate_small"
+  ],
+  "propwash:recipes/building_blocks/race_flag": [
+   "propwash:race_flag"
+  ],
+  "propwash:recipes/building_blocks/signal_repeater": [
+   "propwash:signal_repeater"
+  ],
+  "propwash:recipes/building_blocks/slalom_pole": [
+   "propwash:slalom_pole"
+  ],
+  "propwash:recipes/misc/battery_charger": [
+   "propwash:battery_charger"
+  ],
+  "propwash:recipes/misc/carbon_plate": [
+   "propwash:carbon_plate"
+  ],
+  "propwash:recipes/misc/circuit_board": [
+   "propwash:circuit_board"
+  ],
+  "propwash:recipes/misc/copper_coil": [
+   "propwash:copper_coil"
+  ],
+  "propwash:recipes/misc/copper_nugget": [
+   "propwash:copper_nugget"
+  ],
+  "propwash:recipes/misc/drone_workbench": [
+   "propwash:drone_workbench"
+  ],
+  "propwash:recipes/misc/hd_chip": [
+   "propwash:hd_chip"
+  ],
+  "propwash:recipes/misc/lipo_cell": [
+   "propwash:lipo_cell"
+  ],
+  "propwash:recipes/tools/action_cam_flashback": [
+   "propwash:action_cam_flashback"
+  ],
+  "propwash:recipes/tools/action_cam_heavy": [
+   "propwash:action_cam_heavy"
+  ],
+  "propwash:recipes/tools/action_cam_light": [
+   "propwash:action_cam_light"
+  ],
+  "propwash:recipes/tools/aio_20": [
+   "propwash:aio_20"
+  ],
+  "propwash:recipes/tools/aio_whoop": [
+   "propwash:aio_whoop"
+  ],
+  "propwash:recipes/tools/analog_nano": [
+   "propwash:analog_nano"
+  ],
+  "propwash:recipes/tools/analog_race": [
+   "propwash:analog_race"
+  ],
+  "propwash:recipes/tools/b1s_300_hv": [
+   "propwash:b1s_300_hv"
+  ],
+  "propwash:recipes/tools/b4s_650": [
+   "propwash:b4s_650"
+  ],
+  "propwash:recipes/tools/b6s_1100": [
+   "propwash:b6s_1100"
+  ],
+  "propwash:recipes/tools/b6s_1300": [
+   "propwash:b6s_1300"
+  ],
+  "propwash:recipes/tools/b6s_4000_lion": [
+   "propwash:b6s_4000_lion"
+  ],
+  "propwash:recipes/tools/cinewhoop_3": [
+   "propwash:cinewhoop_3"
+  ],
+  "propwash:recipes/tools/course_tool": [
+   "propwash:course_tool"
+  ],
+  "propwash:recipes/tools/digital_hd": [
+   "propwash:digital_hd"
+  ],
+  "propwash:recipes/tools/digital_lite": [
+   "propwash:digital_lite"
+  ],
+  "propwash:recipes/tools/freestyle_5": [
+   "propwash:freestyle_5"
+  ],
+  "propwash:recipes/tools/goggles_analog": [
+   "propwash:goggles_analog"
+  ],
+  "propwash:recipes/tools/goggles_digital": [
+   "propwash:goggles_digital"
+  ],
+  "propwash:recipes/tools/gripper": [
+   "propwash:gripper"
+  ],
+  "propwash:recipes/tools/led_strip": [
+   "propwash:led_strip"
+  ],
+  "propwash:recipes/tools/long_range_7": [
+   "propwash:long_range_7"
+  ],
+  "propwash:recipes/tools/m0802_22000": [
+   "propwash:m0802_22000"
+  ],
+  "propwash:recipes/tools/m1404_4600": [
+   "propwash:m1404_4600"
+  ],
+  "propwash:recipes/tools/m2004_3000": [
+   "propwash:m2004_3000"
+  ],
+  "propwash:recipes/tools/m2207_1750": [
+   "propwash:m2207_1750"
+  ],
+  "propwash:recipes/tools/m2306_1860": [
+   "propwash:m2306_1860"
+  ],
+  "propwash:recipes/tools/m2807_1300": [
+   "propwash:m2807_1300"
+  ],
+  "propwash:recipes/tools/p31_3b": [
+   "propwash:p31_3b"
+  ],
+  "propwash:recipes/tools/p31_4b": [
+   "propwash:p31_4b"
+  ],
+  "propwash:recipes/tools/p3_3b": [
+   "propwash:p3_3b"
+  ],
+  "propwash:recipes/tools/p51_29_3b": [
+   "propwash:p51_29_3b"
+  ],
+  "propwash:recipes/tools/p51_3b": [
+   "propwash:p51_3b"
+  ],
+  "propwash:recipes/tools/p7_2b": [
+   "propwash:p7_2b"
+  ],
+  "propwash:recipes/tools/race_5": [
+   "propwash:race_5"
+  ],
+  "propwash:recipes/tools/remote": [
+   "propwash:remote"
+  ],
+  "propwash:recipes/tools/rx_block": [
+   "propwash:rx_block"
+  ],
+  "propwash:recipes/tools/stack_30": [
+   "propwash:stack_30"
+  ],
+  "propwash:recipes/tools/waterproof_spray": [
+   "propwash:waterproof_spray"
+  ],
+  "propwash:recipes/tools/whoop_65": [
+   "propwash:whoop_65"
+  ],
+  "propwash:recipes/tools/zone_marker": [
+   "propwash:zone_marker"
+  ]
+ }
+}

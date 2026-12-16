@@ -1,0 +1,126 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:plates/iron"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "propwash:m2306_1860",
+      "count": 2,
+      "chance": 90
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 6
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 4
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_motor"
+        },
+        {
+          "item": "propwash:copper_coil"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_motor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_motor"
+        },
+        {
+          "item": "propwash:copper_coil"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_motor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_motor"
+        },
+        {
+          "item": "propwash:copper_coil"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_motor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_motor"
+        },
+        {
+          "item": "minecraft:quartz"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_motor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_motor"
+        },
+        {
+          "tag": "c:plates/brass"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_motor"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_motor"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_motor"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "propwash:incomplete_motor"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "justmoreparts:aio_20_4s_35a",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:aio_20_6s_45a",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:aio_tp_4s_20a",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:aio_tp_6s_20a",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:aio_whoop_1s_6a",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:aio_whoop_2s_12a",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:stack_20_6s_40a",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:stack_30_4s_55a",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:stack_30_6s_60a",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:stack_30_6s_80a",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:stack_30_8s_100a",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:stack_30_8s_65a",
+      "required": false
+    }
+  ]
+}

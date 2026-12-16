@@ -1,0 +1,77 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:plates/gold"
+  },
+  "loops": 4,
+  "results": [
+    {
+      "id": "justmoreparts:b8s_2200",
+      "chance": 90
+    },
+    {
+      "id": "minecraft:dried_kelp",
+      "chance": 6
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 4
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_battery"
+        },
+        {
+          "item": "propwash:lipo_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_battery"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_battery"
+        },
+        {
+          "item": "propwash:lipo_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_battery"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_battery"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_battery"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "propwash:incomplete_battery"
+  }
+}

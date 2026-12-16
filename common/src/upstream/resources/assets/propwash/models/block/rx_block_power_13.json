@@ -1,0 +1,7 @@
+{
+  "loader": "propwash:mesh",
+  "mesh": "propwash:block/rx_block_power_13",
+  "textures": {
+    "particle": "propwash:block/rx_block_body_side"
+  }
+}

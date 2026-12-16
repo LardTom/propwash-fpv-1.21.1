@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_video",
+  "key": {
+    "A": {
+      "item": "minecraft:lightning_rod"
+    },
+    "H": {
+      "item": "propwash:hd_chip"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "O": {
+      "item": "minecraft:copper_ingot"
+    },
+    "T": {
+      "item": "minecraft:tinted_glass"
+    },
+    "X": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "pattern": [
+    "TAT",
+    "HXH",
+    "OIO"
+  ],
+  "result": {
+    "id": "justmoreparts:digital_lr"
+  }
+}

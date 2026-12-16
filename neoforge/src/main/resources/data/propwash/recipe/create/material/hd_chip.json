@@ -1,0 +1,94 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "propwash:circuit_board"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "propwash:hd_chip",
+      "count": 2,
+      "chance": 80
+    },
+    {
+      "id": "propwash:circuit_board",
+      "chance": 12
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "chance": 8
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_video"
+        },
+        {
+          "item": "create:polished_rose_quartz"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_video"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_video"
+        },
+        {
+          "tag": "c:nuggets/gold"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_video"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_video"
+        },
+        {
+          "tag": "c:nuggets/gold"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_video"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_video"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_video"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "propwash:incomplete_video"
+  }
+}

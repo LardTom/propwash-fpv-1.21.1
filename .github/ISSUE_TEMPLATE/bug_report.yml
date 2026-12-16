@@ -1,0 +1,76 @@
+name: Bug report
+description: Something in Propwash FPV for Minecraft 1.21.1 does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! This is the repository of the **Minecraft 1.21.1 backport**. Bugs in Propwash FPV on Minecraft 26.x go to the [main repository](https://github.com/LardTom/propwash-fpv/issues).
+  - type: input
+    id: propwash-version
+    attributes:
+      label: Propwash version
+      placeholder: "0.6.0-beta.1+1.21.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Loader
+      options:
+        - Fabric
+        - NeoForge
+        - Quilt
+    validations:
+      required: true
+  - type: input
+    id: loader-version
+    attributes:
+      label: Loader version
+      placeholder: "Fabric Loader 0.19.5 with Fabric API 0.116.17+1.21.1, or NeoForge 21.1.219"
+    validations:
+      required: true
+  - type: dropdown
+    id: create
+    attributes:
+      label: Is Create installed?
+      options:
+        - "No"
+        - Yes, Create 6.0 (please give the exact version below)
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: Create, JEI, Create Aeronautics, Sodium, Iris, Entity Culling and anything else that might be involved, with versions. Write "none" if you play without other mods.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - Singleplayer
+        - On a server
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you did, what happened and what you expected instead.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or crash report
+      description: Attach or paste `logs/latest.log` or the file from `crash-reports/`.
+    validations:
+      required: false

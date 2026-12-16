@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "loot_table_id": "minecraft:chests/village/village_desert_house",
+      "condition": "neoforge:loot_table_id"
+    }
+  ],
+  "table": "propwash:inject/village_house"
+}

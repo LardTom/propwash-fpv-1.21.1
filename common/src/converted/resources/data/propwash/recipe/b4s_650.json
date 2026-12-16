@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_battery",
+  "key": {
+    "L": {
+      "item": "propwash:lipo_cell"
+    },
+    "N": {
+      "tag": "c:nuggets/copper"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "LL",
+    "LL",
+    "NR"
+  ],
+  "result": {
+    "id": "propwash:b4s_650"
+  }
+}

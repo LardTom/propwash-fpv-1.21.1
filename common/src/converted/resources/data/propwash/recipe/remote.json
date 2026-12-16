@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_radio",
+  "key": {
+    "T": {
+      "item": "minecraft:redstone_torch"
+    },
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "propwash:circuit_board"
+    }
+  },
+  "pattern": [
+    " T ",
+    "LGL",
+    "IBI"
+  ],
+  "result": {
+    "id": "propwash:remote"
+  }
+}

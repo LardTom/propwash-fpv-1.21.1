@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:compacting",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "propwash:carbon_plate"
+    },
+    {
+      "item": "propwash:carbon_plate"
+    },
+    {
+      "item": "propwash:carbon_plate"
+    },
+    {
+      "item": "propwash:carbon_plate"
+    },
+    {
+      "item": "minecraft:chain"
+    }
+  ],
+  "results": [
+    {
+      "id": "camdrones:fold_15",
+      "count": 2
+    }
+  ]
+}

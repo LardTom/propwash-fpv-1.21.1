@@ -1,0 +1,234 @@
+{
+  "textures": {
+    "lens": "propwash:item/combo_goggles/lens_worn",
+    "particle": "propwash:item/combo_goggles/lens_worn"
+  },
+  "elements": [
+    {
+      "name": "lens_left",
+      "from": [
+        2.0,
+        6.4,
+        -4.4
+      ],
+      "to": [
+        7.2,
+        10.4,
+        -3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#lens"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#lens"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ],
+          "texture": "#lens"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ],
+          "texture": "#lens"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            14,
+            1
+          ],
+          "texture": "#lens"
+        },
+        "down": {
+          "uv": [
+            8,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lens"
+        }
+      }
+    },
+    {
+      "name": "lens_right",
+      "from": [
+        8.8,
+        6.4,
+        -4.4
+      ],
+      "to": [
+        14.0,
+        10.4,
+        -3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#lens"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#lens"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ],
+          "texture": "#lens"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ],
+          "texture": "#lens"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            14,
+            1
+          ],
+          "texture": "#lens"
+        },
+        "down": {
+          "uv": [
+            8,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lens"
+        }
+      }
+    },
+    {
+      "name": "bridge",
+      "from": [
+        7.2,
+        8.0,
+        -4.0
+      ],
+      "to": [
+        8.8,
+        8.8,
+        -3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ],
+          "texture": "#lens"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ],
+          "texture": "#lens"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ],
+          "texture": "#lens"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ],
+          "texture": "#lens"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ],
+          "texture": "#lens"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ],
+          "texture": "#lens"
+        }
+      }
+    }
+  ],
+  "display": {
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

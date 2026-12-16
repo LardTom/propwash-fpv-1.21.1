@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "propwash:carbon_plate"
+    },
+    {
+      "item": "propwash:carbon_plate"
+    },
+    {
+      "item": "minecraft:red_dye"
+    },
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "justmoreparts:p178_40_2b_cfn",
+      "count": 6
+    }
+  ]
+}

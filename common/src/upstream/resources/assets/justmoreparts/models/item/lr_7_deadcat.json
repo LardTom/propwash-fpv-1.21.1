@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": {
+    "particle": "justmoreparts:item/part/frame/lr_7_deadcat"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        45,
+        0
+      ],
+      "translation": [
+        -0.2324,
+        2.5072,
+        -0.1597
+      ],
+      "scale": [
+        0.1724,
+        0.1724,
+        0.1724
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        10,
+        45,
+        0
+      ],
+      "translation": [
+        0.8312,
+        2.4701,
+        0.6979
+      ],
+      "scale": [
+        0.2217,
+        0.2217,
+        0.2217
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        12.2231,
+        -0.4136
+      ],
+      "scale": [
+        0.2169,
+        0.2169,
+        0.2169
+      ]
+    },
+    "gui": {
+      "rotation": [
+        52,
+        200,
+        0
+      ],
+      "translation": [
+        0.248,
+        -1.3755,
+        -0.6539
+      ],
+      "scale": [
+        0.3804,
+        0.3804,
+        0.3804
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        -0.6798,
+        -0.3619
+      ],
+      "scale": [
+        0.1898,
+        0.1898,
+        0.1898
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        -90,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        1.0513,
+        -0.893
+      ],
+      "scale": [
+        0.5515,
+        0.5515,
+        0.5515
+      ]
+    }
+  }
+}

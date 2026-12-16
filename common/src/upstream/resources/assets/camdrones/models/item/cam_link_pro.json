@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": {
+    "particle": "camdrones:item/part/video/cam_link_pro"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        45,
+        0
+      ],
+      "translation": [
+        -0.7813,
+        2.0034,
+        0.0137
+      ],
+      "scale": [
+        0.5133,
+        0.5133,
+        0.5133
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        10,
+        45,
+        0
+      ],
+      "translation": [
+        0.1161,
+        3.4158,
+        0.1385
+      ],
+      "scale": [
+        0.6661,
+        0.6661,
+        0.6661
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        13.0676,
+        -2.4025
+      ],
+      "scale": [
+        1.1161,
+        1.1161,
+        1.1161
+      ]
+    },
+    "gui": {
+      "rotation": [
+        20,
+        205,
+        0
+      ],
+      "translation": [
+        2.4504,
+        -1.6439,
+        4.9939
+      ],
+      "scale": [
+        2.6936,
+        2.6936,
+        2.6936
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.0592,
+        -2.1022
+      ],
+      "scale": [
+        0.9766,
+        0.9766,
+        0.9766
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        -4.8051,
+        0.1353,
+        0
+      ],
+      "scale": [
+        2.2322,
+        2.2322,
+        2.2322
+      ]
+    }
+  }
+}

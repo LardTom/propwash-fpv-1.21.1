@@ -1,0 +1,48 @@
+Propwash FPV for Minecraft 1.21.1
+Copyright (c) 2026 lardtom
+
+Required Notice: Copyright (c) 2026 lardtom
+
+This repository holds the source code of the backport of Propwash FPV 0.6.0 to Minecraft 1.21.1. The source code of
+Propwash FPV for the current Minecraft version is in https://github.com/LardTom/propwash-fpv.
+
+Propwash FPV is licensed in two parts:
+
+- Core (everything not listed in LICENSE-MIT): PolyForm Shield License 1.0.0 with additional permissions (modpacks,
+  exit clause), see LICENSE.
+- Add-on API (package de.lardtom.propwash.api) and documentation: MIT License, see LICENSE-MIT.
+
+These terms apply from version 0.5.0 on. Propwash FPV 0.4.0 and older versions stay "All Rights Reserved".
+
+If you pass on any part of Propwash FPV, for example in a modpack, pass on LICENSE, LICENSE-MIT and this NOTICE with
+it (or their web addresses), including the "Required Notice" line above.
+
+Reserved namespace. The namespace propwash (registry ids, translation keys, key mappings, game rules, network
+payloads, data and asset paths) and the Java package de.lardtom.propwash are reserved for Propwash.
+
+
+Built-in content of the official add-ons
+
+This backport contains parts of the official Propwash add-ons Propwash: Just More Parts, Propwash: Camera Drones and
+Propwash: Mob Defense (Java packages de.lardtom.justmoreparts, de.lardtom.camdrones and de.lardtom.mobdefense, and the
+namespaces justmoreparts, camdrones and mobdefense). They are Copyright (c) 2026 lardtom and are licensed in this
+repository like the core of Propwash FPV (LICENSE).
+
+
+Create
+
+Propwash FPV is not affiliated with or endorsed by the Create mod or its authors. The NeoForge version works together
+with Create when the player installs it. This repository and the release files contain no code, textures or models of
+Create; recipes, data and code only refer to Create's ids and classes, and Create's own models are loaded from the
+installed Create mod at runtime.
+
+
+Third-party material in the source repository
+
+- Gradle Wrapper (gradlew, gradlew.bat, gradle/wrapper/): Copyright the original authors, Apache License 2.0
+  (https://www.apache.org/licenses/LICENSE-2.0). Not part of the release files.
+- The Gradle setup started from the MultiLoader Template (https://github.com/jaredlll08/MultiLoader-Template),
+  CC0 1.0.
+
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.

@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": {
+    "particle": "camdrones:item/part/accessory/gimbal_cine"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        45,
+        0
+      ],
+      "translation": [
+        1.4834,
+        1.1532,
+        2.9962
+      ],
+      "scale": [
+        0.359,
+        0.359,
+        0.359
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        10,
+        45,
+        0
+      ],
+      "translation": [
+        3.0373,
+        5.7453,
+        3.5155
+      ],
+      "scale": [
+        0.4616,
+        0.4616,
+        0.4616
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        17,
+        3.6938
+      ],
+      "scale": [
+        0.6321,
+        0.6321,
+        0.6321
+      ]
+    },
+    "gui": {
+      "rotation": [
+        20,
+        205,
+        0
+      ],
+      "translation": [
+        -2.2634,
+        7.1098,
+        -2.5775
+      ],
+      "scale": [
+        0.9165,
+        0.9165,
+        0.9165
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2.5856,
+        2.3877
+      ],
+      "scale": [
+        0.4086,
+        0.4086,
+        0.4086
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        6,
+        -5.5408
+      ],
+      "scale": [
+        0.9482,
+        0.9482,
+        0.9482
+      ]
+    }
+  }
+}

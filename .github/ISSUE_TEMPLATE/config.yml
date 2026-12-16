@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Propwash FPV on Minecraft 26.x
+    url: https://github.com/LardTom/propwash-fpv/issues
+    about: Bugs and ideas for the main version of Propwash FPV.
+  - name: Discord
+    url: https://discord.gg/bNhkSXYSgZ
+    about: Questions, ideas and help with your setup.

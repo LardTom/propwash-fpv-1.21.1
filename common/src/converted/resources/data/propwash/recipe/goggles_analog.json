@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_goggles",
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "B": {
+      "item": "propwash:circuit_board"
+    }
+  },
+  "pattern": [
+    "LIL",
+    "GBG"
+  ],
+  "result": {
+    "id": "propwash:goggles_analog"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": {
+    "particle": "justmoreparts:item/part/battery/b8s_2200"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        45,
+        0
+      ],
+      "translation": [
+        -0.6823,
+        2.3591,
+        -1.0865
+      ],
+      "scale": [
+        0.401,
+        0.401,
+        0.401
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        5,
+        20,
+        0
+      ],
+      "translation": [
+        -0.5381,
+        3.8604,
+        0.7019
+      ],
+      "scale": [
+        0.1678,
+        0.1678,
+        0.1678
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        11.4789,
+        -1.0686
+      ],
+      "scale": [
+        0.4441,
+        0.4441,
+        0.4441
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        1.6708,
+        -3.7481,
+        -0.2347
+      ],
+      "scale": [
+        0.982,
+        0.982,
+        0.982
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        -1.1408,
+        -0.8015
+      ],
+      "scale": [
+        0.3331,
+        0.3331,
+        0.3331
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        -2.4044,
+        -3.4224,
+        0
+      ],
+      "scale": [
+        0.9992,
+        0.9992,
+        0.9992
+      ]
+    }
+  }
+}

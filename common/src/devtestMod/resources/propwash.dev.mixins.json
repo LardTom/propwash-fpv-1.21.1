@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.lardtom.propwash.mixin.dev",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PlayerListAccessor",
+    "ItemEntityAccessor"
+  ],
+  "client": [
+    "client.GlxMixin",
+    "client.InputConstantsMixin",
+    "client.MinecraftMixin",
+    "client.MouseHandlerInvoker",
+    "client.EntityRenderersMixin",
+    "client.FontManagerAccessor",
+    "client.MinecraftFontAccessor",
+    "client.WindowTitleMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

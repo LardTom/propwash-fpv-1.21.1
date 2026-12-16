@@ -1,0 +1,1237 @@
+{
+  "_doc": [
+    "Rezeptbaum der Create-Bridge (Backport-Plan 4.5) als Daten: die einzige Quelle für alle Create-Rezepte.",
+    "Erzeugen: python3 tools/create-bridge/create_bridge.py; prüfen: ... --check. Aufbau siehe README.md.",
+    "Ids ohne Namensraum sind propwash:. Zutaten: \"[n*]id\" oder \"[n*]#tag\", n Stück.",
+    "way: compacting, mixing, cutting, filling, item_application, deploying, mechanical_crafting, sequenced_assembly.",
+    "Sequenced Assembly: start, steps (\"deploy <zutat>\", \"press\"), loops, via (Transitional-Gruppe)."
+  ],
+  "transitional": {
+    "_doc": "Die 5 Zwischen-Items (4.4), nur mit Create registriert. Textur: Umriss des Werkbank-Slots (slot) in den Farben des Materials (material), unten links fertig, oben rechts noch offen. incomplete_drone nutzt kein Rezept aus diesem Baum, sondern die Drohnen-Linie im NeoForge-Code",
+    "motor": {
+      "id": "incomplete_motor",
+      "en": "Incomplete Motor",
+      "de": "Unfertiger Motor",
+      "slot": "motor",
+      "material": "copper_coil"
+    },
+    "stack": {
+      "id": "incomplete_stack",
+      "en": "Incomplete Flight Controller",
+      "de": "Unfertiger Flight Controller",
+      "slot": "stack",
+      "material": "circuit_board"
+    },
+    "video": {
+      "id": "incomplete_video",
+      "en": "Incomplete Video System",
+      "de": "Unfertiges Videosystem",
+      "slot": "video",
+      "material": "hd_chip"
+    },
+    "battery": {
+      "id": "incomplete_battery",
+      "en": "Incomplete Battery",
+      "de": "Unfertiger Akku",
+      "slot": "battery",
+      "material": "lipo_cell"
+    },
+    "drone": {
+      "id": "incomplete_drone",
+      "en": "Incomplete Drone",
+      "de": "Unfertige Drohne",
+      "slot": "drone",
+      "material": "carbon_plate"
+    }
+  },
+  "stage_items": {
+    "_doc": "Stufe, ab der ein Create-Item oder -Tag zu haben ist (4.3); alles andere aus Create und Vanilla gilt als Stufe 1",
+    "#c:plates/brass": 2,
+    "create:brass_hand": 2,
+    "create:electron_tube": 2,
+    "create:precision_mechanism": 2,
+    "create:redstone_link": 2,
+    "create:sturdy_sheet": 3
+  },
+  "recipes": {
+    "material": [
+      {
+        "id": "carbon_plate",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "2*#minecraft:coals",
+          "minecraft:string"
+        ]
+      },
+      {
+        "id": "copper_coil",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "2*#c:plates/copper",
+          "#c:nuggets/iron"
+        ]
+      },
+      {
+        "id": "circuit_board",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "2*#c:nuggets/copper",
+          "minecraft:redstone",
+          "3*minecraft:glass_pane"
+        ],
+        "count": 2
+      },
+      {
+        "id": "lipo_cell",
+        "stage": 1,
+        "way": "mixing",
+        "in": [
+          "2*minecraft:dried_kelp",
+          "2*minecraft:redstone",
+          "minecraft:lapis_lazuli",
+          "#c:nuggets/copper"
+        ],
+        "count": 2
+      },
+      {
+        "id": "hd_chip",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "circuit_board",
+        "steps": [
+          "deploy create:polished_rose_quartz",
+          "deploy #c:nuggets/gold",
+          "deploy #c:nuggets/gold",
+          "press"
+        ],
+        "via": "video",
+        "count": 2,
+        "success": 80,
+        "scrap": [
+          [
+            "circuit_board",
+            12
+          ],
+          [
+            "minecraft:gold_nugget",
+            8
+          ]
+        ]
+      }
+    ],
+    "frame": [
+      {
+        "id": "whoop_65",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "4*minecraft:dried_kelp",
+          "#c:nuggets/iron"
+        ]
+      },
+      {
+        "id": "cinewhoop_3",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "2*carbon_plate",
+          "4*minecraft:dried_kelp",
+          "#c:plates/iron"
+        ]
+      },
+      {
+        "id": "freestyle_5",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "6*carbon_plate",
+          "#c:plates/iron"
+        ]
+      },
+      {
+        "id": "race_5",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "4*carbon_plate",
+          "#c:plates/iron",
+          "2*#c:nuggets/gold"
+        ]
+      },
+      {
+        "id": "long_range_7",
+        "stage": 2,
+        "way": "compacting",
+        "in": [
+          "6*carbon_plate",
+          "2*#c:plates/brass"
+        ]
+      },
+      {
+        "id": "justmoreparts:lr_7_deadcat",
+        "stage": 2,
+        "way": "compacting",
+        "in": [
+          "5*carbon_plate",
+          "#c:plates/brass",
+          "minecraft:compass"
+        ]
+      },
+      {
+        "id": "justmoreparts:xclass_13_h",
+        "stage": 3,
+        "way": "mechanical_crafting",
+        "pattern": [
+          "CI IC",
+          "CSDSC",
+          "CI IC"
+        ],
+        "key": {
+          "C": "carbon_plate",
+          "S": "create:sturdy_sheet",
+          "I": "minecraft:iron_block",
+          "D": "minecraft:diamond"
+        }
+      },
+      {
+        "id": "camdrones:cine_frame",
+        "stage": 3,
+        "way": "mechanical_crafting",
+        "pattern": [
+          "CSC",
+          "IDI",
+          "B B"
+        ],
+        "key": {
+          "C": "carbon_plate",
+          "S": "create:sturdy_sheet",
+          "I": "#c:plates/iron",
+          "D": "minecraft:black_dye",
+          "B": "minecraft:iron_bars"
+        }
+      }
+    ],
+    "motor": [
+      {
+        "id": "m0802_22000",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "copper_coil",
+          "2*#c:nuggets/iron"
+        ],
+        "count": 2
+      },
+      {
+        "id": "m1404_4600",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "2*copper_coil",
+          "3*#c:nuggets/iron",
+          "minecraft:redstone"
+        ],
+        "count": 2
+      },
+      {
+        "id": "m2004_3000",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "#c:plates/iron",
+        "steps": [
+          "deploy copper_coil",
+          "deploy copper_coil",
+          "deploy minecraft:redstone",
+          "press"
+        ],
+        "via": "motor",
+        "count": 2,
+        "success": 90,
+        "scrap": [
+          [
+            "create:copper_nugget",
+            6
+          ],
+          [
+            "minecraft:iron_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "m2207_1750",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "#c:plates/iron",
+        "steps": [
+          "deploy copper_coil",
+          "deploy copper_coil",
+          "deploy copper_coil",
+          "deploy minecraft:redstone",
+          "deploy #c:plates/brass",
+          "press"
+        ],
+        "via": "motor",
+        "count": 2,
+        "success": 90,
+        "scrap": [
+          [
+            "create:copper_nugget",
+            6
+          ],
+          [
+            "minecraft:iron_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "m2306_1860",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "#c:plates/iron",
+        "steps": [
+          "deploy copper_coil",
+          "deploy copper_coil",
+          "deploy copper_coil",
+          "deploy minecraft:quartz",
+          "deploy #c:plates/brass",
+          "press"
+        ],
+        "via": "motor",
+        "count": 2,
+        "success": 90,
+        "scrap": [
+          [
+            "create:copper_nugget",
+            6
+          ],
+          [
+            "minecraft:iron_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "m2807_1300",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "#c:plates/brass",
+        "steps": [
+          "deploy copper_coil",
+          "deploy copper_coil",
+          "deploy #c:plates/iron",
+          "deploy minecraft:redstone",
+          "press"
+        ],
+        "via": "motor",
+        "loops": 2,
+        "count": 2,
+        "success": 90,
+        "scrap": [
+          [
+            "create:copper_nugget",
+            6
+          ],
+          [
+            "minecraft:iron_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "justmoreparts:m2807_1100",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "#c:plates/brass",
+        "steps": [
+          "deploy copper_coil",
+          "deploy copper_coil",
+          "deploy minecraft:amethyst_shard",
+          "press"
+        ],
+        "via": "motor",
+        "loops": 2,
+        "count": 2,
+        "success": 90,
+        "scrap": [
+          [
+            "create:copper_nugget",
+            6
+          ],
+          [
+            "minecraft:iron_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "justmoreparts:m4214_400",
+        "stage": 3,
+        "way": "sequenced_assembly",
+        "start": "create:sturdy_sheet",
+        "steps": [
+          "deploy copper_coil",
+          "deploy copper_coil",
+          "deploy #c:plates/gold",
+          "deploy #c:plates/iron",
+          "press"
+        ],
+        "via": "motor",
+        "loops": 2,
+        "success": 90,
+        "scrap": [
+          [
+            "create:copper_nugget",
+            6
+          ],
+          [
+            "minecraft:iron_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "camdrones:m4114_320",
+        "stage": 3,
+        "way": "sequenced_assembly",
+        "start": "#c:plates/brass",
+        "steps": [
+          "deploy copper_coil",
+          "deploy copper_coil",
+          "deploy #c:plates/iron",
+          "deploy #minecraft:wool",
+          "press"
+        ],
+        "via": "motor",
+        "loops": 2,
+        "success": 90,
+        "scrap": [
+          [
+            "create:copper_nugget",
+            6
+          ],
+          [
+            "minecraft:iron_nugget",
+            4
+          ]
+        ]
+      }
+    ],
+    "prop": [
+      {
+        "id": "p31_3b",
+        "stage": 1,
+        "way": "cutting",
+        "in": [
+          "minecraft:dried_kelp_block"
+        ],
+        "time": 100,
+        "count": 10
+      },
+      {
+        "id": "p31_4b",
+        "stage": 1,
+        "way": "cutting",
+        "in": [
+          "minecraft:dried_kelp_block"
+        ],
+        "time": 100,
+        "count": 7
+      },
+      {
+        "id": "p3_3b",
+        "stage": 1,
+        "way": "cutting",
+        "in": [
+          "minecraft:dried_kelp_block"
+        ],
+        "time": 100,
+        "count": 8
+      },
+      {
+        "id": "p51_3b",
+        "stage": 1,
+        "way": "cutting",
+        "in": [
+          "minecraft:dried_kelp_block"
+        ],
+        "time": 100,
+        "count": 8
+      },
+      {
+        "id": "p51_29_3b",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "6*minecraft:dried_kelp",
+          "#c:nuggets/gold"
+        ],
+        "count": 6
+      },
+      {
+        "id": "p7_2b",
+        "stage": 1,
+        "way": "cutting",
+        "in": [
+          "carbon_plate"
+        ],
+        "time": 100,
+        "count": 4
+      },
+      {
+        "id": "justmoreparts:p178_40_2b_cfn",
+        "stage": 2,
+        "way": "compacting",
+        "in": [
+          "2*carbon_plate",
+          "minecraft:red_dye",
+          "#c:plates/iron"
+        ],
+        "count": 6,
+        "heat": "heated"
+      },
+      {
+        "id": "justmoreparts:p330_60_3b_cfn",
+        "stage": 3,
+        "way": "compacting",
+        "heat": "superheated",
+        "in": [
+          "3*carbon_plate",
+          "minecraft:black_dye",
+          "#c:plates/gold"
+        ],
+        "count": 3
+      },
+      {
+        "id": "camdrones:fold_15",
+        "stage": 3,
+        "way": "compacting",
+        "heat": "superheated",
+        "in": [
+          "4*carbon_plate",
+          "minecraft:chain"
+        ],
+        "count": 2
+      }
+    ],
+    "stack": [
+      {
+        "id": "aio_whoop",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "circuit_board",
+          "minecraft:redstone",
+          "#c:nuggets/copper"
+        ]
+      },
+      {
+        "id": "aio_20",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "circuit_board",
+        "steps": [
+          "deploy circuit_board",
+          "deploy create:electron_tube",
+          "deploy #c:plates/copper",
+          "press"
+        ],
+        "via": "stack",
+        "count": 2,
+        "success": 90,
+        "scrap": [
+          [
+            "circuit_board",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "stack_30",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "circuit_board",
+        "steps": [
+          "deploy circuit_board",
+          "deploy circuit_board",
+          "deploy circuit_board",
+          "deploy create:electron_tube",
+          "press"
+        ],
+        "via": "stack",
+        "success": 90,
+        "scrap": [
+          [
+            "circuit_board",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "justmoreparts:stack_30_8s_100a",
+        "stage": 3,
+        "way": "sequenced_assembly",
+        "start": "circuit_board",
+        "steps": [
+          "deploy circuit_board",
+          "deploy create:precision_mechanism",
+          "deploy minecraft:amethyst_shard",
+          "press"
+        ],
+        "via": "stack",
+        "loops": 2,
+        "success": 90,
+        "scrap": [
+          [
+            "circuit_board",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "camdrones:nav_fc_pro",
+        "stage": 3,
+        "way": "sequenced_assembly",
+        "start": "hd_chip",
+        "steps": [
+          "deploy create:precision_mechanism",
+          "deploy minecraft:observer",
+          "deploy minecraft:observer",
+          "deploy minecraft:compass",
+          "press"
+        ],
+        "via": "stack",
+        "success": 90,
+        "scrap": [
+          [
+            "circuit_board",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      }
+    ],
+    "video": [
+      {
+        "id": "analog_nano",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "circuit_board",
+          "minecraft:glass_pane",
+          "#c:nuggets/copper"
+        ]
+      },
+      {
+        "id": "analog_race",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "circuit_board",
+        "steps": [
+          "deploy copper_coil",
+          "deploy create:electron_tube",
+          "deploy minecraft:glass_pane",
+          "press"
+        ],
+        "via": "video",
+        "count": 2,
+        "success": 90,
+        "scrap": [
+          [
+            "circuit_board",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "digital_lite",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "hd_chip",
+        "steps": [
+          "deploy minecraft:tinted_glass",
+          "deploy create:electron_tube",
+          "press"
+        ],
+        "via": "video",
+        "success": 90,
+        "scrap": [
+          [
+            "circuit_board",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "digital_hd",
+        "stage": 3,
+        "way": "sequenced_assembly",
+        "start": "hd_chip",
+        "steps": [
+          "deploy create:precision_mechanism",
+          "deploy minecraft:tinted_glass",
+          "deploy minecraft:tinted_glass",
+          "deploy create:electron_tube",
+          "deploy #c:plates/gold",
+          "press"
+        ],
+        "via": "video",
+        "success": 90,
+        "scrap": [
+          [
+            "circuit_board",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "justmoreparts:digital_lr",
+        "stage": 3,
+        "way": "sequenced_assembly",
+        "start": "hd_chip",
+        "steps": [
+          "deploy create:precision_mechanism",
+          "deploy minecraft:tinted_glass",
+          "deploy minecraft:tinted_glass",
+          "deploy minecraft:ender_pearl",
+          "deploy hd_chip",
+          "press"
+        ],
+        "via": "video",
+        "success": 90,
+        "scrap": [
+          [
+            "circuit_board",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "camdrones:cam_link_pro",
+        "stage": 3,
+        "way": "sequenced_assembly",
+        "start": "hd_chip",
+        "steps": [
+          "deploy create:electron_tube",
+          "deploy minecraft:lightning_rod",
+          "deploy minecraft:lightning_rod",
+          "deploy hd_chip",
+          "press"
+        ],
+        "via": "video",
+        "success": 90,
+        "scrap": [
+          [
+            "circuit_board",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      }
+    ],
+    "battery": [
+      {
+        "id": "b1s_300_hv",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "lipo_cell",
+          "minecraft:redstone",
+          "#c:nuggets/copper"
+        ]
+      },
+      {
+        "id": "b4s_650",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "4*lipo_cell",
+          "minecraft:redstone",
+          "#c:nuggets/copper"
+        ]
+      },
+      {
+        "id": "b6s_1100",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "#c:plates/gold",
+        "steps": [
+          "deploy lipo_cell",
+          "deploy lipo_cell",
+          "deploy #c:nuggets/copper",
+          "press"
+        ],
+        "via": "battery",
+        "loops": 3,
+        "success": 90,
+        "scrap": [
+          [
+            "minecraft:dried_kelp",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "b6s_1300",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "#c:plates/gold",
+        "steps": [
+          "deploy lipo_cell",
+          "deploy lipo_cell",
+          "deploy #c:nuggets/gold",
+          "deploy minecraft:glowstone_dust",
+          "press"
+        ],
+        "via": "battery",
+        "loops": 3,
+        "success": 90,
+        "scrap": [
+          [
+            "minecraft:dried_kelp",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "justmoreparts:b8s_2200",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "#c:plates/gold",
+        "steps": [
+          "deploy lipo_cell",
+          "deploy lipo_cell",
+          "press"
+        ],
+        "via": "battery",
+        "loops": 4,
+        "success": 90,
+        "scrap": [
+          [
+            "minecraft:dried_kelp",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "b6s_4000_lion",
+        "stage": 3,
+        "way": "sequenced_assembly",
+        "start": "create:sturdy_sheet",
+        "steps": [
+          "deploy lipo_cell",
+          "deploy lipo_cell",
+          "deploy minecraft:amethyst_shard",
+          "deploy #c:plates/gold",
+          "press"
+        ],
+        "via": "battery",
+        "loops": 3,
+        "success": 90,
+        "scrap": [
+          [
+            "minecraft:dried_kelp",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "justmoreparts:b8s_5000",
+        "stage": 3,
+        "way": "sequenced_assembly",
+        "start": "create:sturdy_sheet",
+        "steps": [
+          "deploy lipo_cell",
+          "deploy lipo_cell",
+          "deploy #c:plates/gold",
+          "press"
+        ],
+        "via": "battery",
+        "loops": 4,
+        "success": 90,
+        "scrap": [
+          [
+            "minecraft:dried_kelp",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "camdrones:smart_6s_8560_hv",
+        "stage": 3,
+        "way": "sequenced_assembly",
+        "start": "create:sturdy_sheet",
+        "steps": [
+          "deploy lipo_cell",
+          "deploy lipo_cell",
+          "deploy circuit_board",
+          "press"
+        ],
+        "via": "battery",
+        "loops": 3,
+        "success": 90,
+        "scrap": [
+          [
+            "minecraft:dried_kelp",
+            6
+          ],
+          [
+            "create:copper_nugget",
+            4
+          ]
+        ]
+      }
+    ],
+    "accessory": [
+      {
+        "id": "gripper",
+        "stage": 2,
+        "way": "deploying",
+        "in": [
+          "create:brass_hand",
+          "circuit_board"
+        ]
+      },
+      {
+        "id": "camdrones:gimbal_cine",
+        "stage": 3,
+        "way": "mechanical_crafting",
+        "pattern": [
+          "BPB",
+          "HKH",
+          "KTK"
+        ],
+        "key": {
+          "B": "#c:plates/brass",
+          "P": "create:precision_mechanism",
+          "H": "hd_chip",
+          "K": "copper_coil",
+          "T": "minecraft:tinted_glass"
+        }
+      },
+      {
+        "id": "mobdefense:dispenser_mount",
+        "stage": 2,
+        "way": "sequenced_assembly",
+        "start": "minecraft:dispenser",
+        "steps": [
+          "deploy circuit_board",
+          "deploy copper_coil",
+          "press"
+        ],
+        "via": "stack"
+      }
+    ],
+    "device": [
+      {
+        "id": "drone_workbench",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "minecraft:crafting_table",
+          "2*#c:plates/iron",
+          "minecraft:redstone",
+          "create:andesite_alloy"
+        ]
+      },
+      {
+        "id": "battery_charger",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "create:copper_casing",
+          "circuit_board",
+          "2*#c:plates/iron",
+          "minecraft:glass_pane"
+        ]
+      },
+      {
+        "id": "remote",
+        "stage": 2,
+        "way": "mechanical_crafting",
+        "pattern": [
+          "LRL",
+          "GKG",
+          " C "
+        ],
+        "key": {
+          "L": "minecraft:lever",
+          "R": "minecraft:redstone_torch",
+          "G": "minecraft:glass_pane",
+          "K": "create:redstone_link",
+          "C": "circuit_board"
+        }
+      },
+      {
+        "id": "goggles_analog",
+        "stage": 2,
+        "way": "mechanical_crafting",
+        "pattern": [
+          "LPL",
+          "GCG"
+        ],
+        "key": {
+          "L": "minecraft:leather",
+          "P": "#c:plates/iron",
+          "G": "minecraft:glass_pane",
+          "C": "circuit_board"
+        }
+      },
+      {
+        "id": "goggles_digital",
+        "stage": 3,
+        "way": "mechanical_crafting",
+        "pattern": [
+          "LPL",
+          "THT"
+        ],
+        "key": {
+          "L": "minecraft:leather",
+          "P": "create:precision_mechanism",
+          "T": "minecraft:tinted_glass",
+          "H": "hd_chip"
+        }
+      },
+      {
+        "id": "rx_block",
+        "stage": 2,
+        "way": "mechanical_crafting",
+        "pattern": [
+          " R ",
+          "KCK"
+        ],
+        "key": {
+          "R": "create:redstone_link",
+          "K": "#c:plates/copper",
+          "C": "circuit_board"
+        }
+      },
+      {
+        "id": "signal_repeater",
+        "stage": 2,
+        "way": "mechanical_crafting",
+        "pattern": [
+          " L ",
+          "KCK",
+          " T ",
+          " I "
+        ],
+        "key": {
+          "L": "minecraft:lightning_rod",
+          "K": "copper_coil",
+          "C": "circuit_board",
+          "T": "create:electron_tube",
+          "I": "#c:plates/iron"
+        },
+        "count": 3
+      },
+      {
+        "id": "camdrones:flight_planner",
+        "stage": 2,
+        "way": "mechanical_crafting",
+        "pattern": [
+          "IGI",
+          "IMI",
+          " C ",
+          " T "
+        ],
+        "key": {
+          "I": "#c:plates/iron",
+          "G": "minecraft:glass_pane",
+          "M": "minecraft:map",
+          "C": "circuit_board",
+          "T": "create:electron_tube"
+        }
+      },
+      {
+        "id": "waterproof_spray",
+        "stage": 1,
+        "way": "filling",
+        "in": [
+          "#c:plates/iron"
+        ],
+        "fluid": "250*create:honey"
+      }
+    ],
+    "course": [
+      {
+        "id": "gate_small",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "2*#minecraft:wool",
+          "minecraft:redstone_torch",
+          "4*minecraft:stick"
+        ]
+      },
+      {
+        "id": "gate_medium",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "2*#minecraft:wool",
+          "minecraft:glowstone_dust",
+          "4*minecraft:iron_bars"
+        ]
+      },
+      {
+        "id": "gate_large",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "#minecraft:wool",
+          "2*minecraft:glowstone_dust",
+          "4*#c:plates/iron"
+        ]
+      },
+      {
+        "id": "gate_pole",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "minecraft:glowstone_dust",
+          "2*minecraft:iron_bars"
+        ],
+        "count": 2
+      },
+      {
+        "id": "freeform_gate",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "4*minecraft:glowstone_dust",
+          "4*minecraft:redstone"
+        ]
+      },
+      {
+        "id": "race_flag",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "2*minecraft:stick",
+          "2*#minecraft:wool",
+          "#c:nuggets/iron"
+        ]
+      },
+      {
+        "id": "slalom_pole",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "minecraft:red_dye",
+          "minecraft:stick",
+          "#c:nuggets/iron"
+        ],
+        "count": 2
+      },
+      {
+        "id": "dive_cube",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "7*minecraft:iron_bars",
+          "minecraft:glowstone_dust"
+        ]
+      },
+      {
+        "id": "course_tool",
+        "stage": 1,
+        "way": "compacting",
+        "in": [
+          "minecraft:redstone",
+          "minecraft:paper",
+          "minecraft:stick"
+        ]
+      }
+    ]
+  },
+  "no_create_recipe": {
+    "_doc": "Items ohne Create-Weg (4.5, 4.7): Kreativ-Items, Bando-Karte, Kupfernugget (mit Create gilt create:copper_nugget), die Drohne selbst (Werkbank; mit Create die Drohnen-Linie im NeoForge-Code, kein Rezept)",
+    "items": [
+      "copper_nugget",
+      "creative_fc",
+      "goggles_creative",
+      "creative_rx_block",
+      "drone_block_barrier",
+      "drone_pass_barrier",
+      "bando_map",
+      "drone"
+    ]
+  },
+  "max_stack": {
+    "_doc": "Items, die nicht stapeln (stacksTo(1)): ein Rezept darf davon nur 1 Stück ergeben (Minecraft lehnt das Rezept sonst beim Laden ab)",
+    "items": [
+      "drone",
+      "remote",
+      "goggles_analog",
+      "goggles_digital",
+      "course_tool",
+      "camdrones:flight_planner"
+    ]
+  },
+  "special_recipes": [
+    "special/prop_repair",
+    "special/waterproof_coating"
+  ],
+  "not_with_create": [
+    "copper_nugget"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "minecraft:lightning_rod"
+    },
+    "L": {
+      "item": "propwash:copper_coil"
+    },
+    "B": {
+      "item": "propwash:circuit_board"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    " A ",
+    "LBL",
+    " I "
+  ],
+  "result": {
+    "id": "propwash:signal_repeater",
+    "count": 2
+  }
+}

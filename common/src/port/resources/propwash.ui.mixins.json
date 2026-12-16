@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.lardtom.propwash.mixin.ui",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "client.AbstractSliderButtonAccessor",
+    "client.AbstractSliderButtonMixin",
+    "client.ButtonPlainMixin",
+    "client.CheckboxMixin",
+    "client.CycleButtonMixin",
+    "client.EditBoxMixin",
+    "client.FontManagerMixin",
+    "client.FullTextSearchTreeMixin",
+    "client.GameRendererFovInvoker",
+    "client.GameRendererGfxMixin",
+    "client.GuiGraphicsExtractorMixin",
+    "client.GuiGraphicsInvoker",
+    "client.HudMixin",
+    "client.MouseHandlerMixin",
+    "client.MouseHandlerPressMixin",
+    "client.TooltipRenderUtilMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

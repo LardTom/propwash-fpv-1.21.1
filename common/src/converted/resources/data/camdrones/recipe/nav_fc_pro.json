@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_stack",
+  "key": {
+    "O": {
+      "item": "minecraft:observer"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "B": {
+      "item": "propwash:circuit_board"
+    },
+    "H": {
+      "item": "propwash:hd_chip"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "pattern": [
+    "OCO",
+    "BHB",
+    "RGR"
+  ],
+  "result": {
+    "id": "camdrones:nav_fc_pro"
+  }
+}

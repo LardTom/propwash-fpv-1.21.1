@@ -1,0 +1,93 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:sturdy_sheet"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "id": "camdrones:smart_6s_8560_hv",
+      "chance": 90
+    },
+    {
+      "id": "minecraft:dried_kelp",
+      "chance": 6
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 4
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_battery"
+        },
+        {
+          "item": "propwash:lipo_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_battery"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_battery"
+        },
+        {
+          "item": "propwash:lipo_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_battery"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_battery"
+        },
+        {
+          "item": "propwash:circuit_board"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_battery"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "propwash:incomplete_battery"
+        }
+      ],
+      "results": [
+        {
+          "id": "propwash:incomplete_battery"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "propwash:incomplete_battery"
+  }
+}

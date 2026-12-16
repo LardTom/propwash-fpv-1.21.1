@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": {
+    "particle": "propwash:item/part/battery/b6s_1300"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        45,
+        0
+      ],
+      "translation": [
+        -0.5677,
+        2.0594,
+        -0.6762
+      ],
+      "scale": [
+        0.4354,
+        0.4354,
+        0.4354
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        5,
+        20,
+        0
+      ],
+      "translation": [
+        -0.5308,
+        4.0025,
+        0.7344
+      ],
+      "scale": [
+        0.2075,
+        0.2075,
+        0.2075
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        11.7647,
+        -1.0977
+      ],
+      "scale": [
+        0.5953,
+        0.5953,
+        0.5953
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        1.6573,
+        -3.113,
+        0.1164
+      ],
+      "scale": [
+        1.2712,
+        1.2712,
+        1.2712
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        -0.9265,
+        -0.8233
+      ],
+      "scale": [
+        0.4465,
+        0.4465,
+        0.4465
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        -2.4698,
+        -2.7795,
+        0
+      ],
+      "scale": [
+        1.3395,
+        1.3395,
+        1.3395
+      ]
+    }
+  }
+}

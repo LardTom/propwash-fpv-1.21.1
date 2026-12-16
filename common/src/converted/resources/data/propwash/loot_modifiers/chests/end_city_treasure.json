@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "loot_table_id": "minecraft:chests/end_city_treasure",
+      "condition": "neoforge:loot_table_id"
+    }
+  ],
+  "table": "propwash:inject/end_city"
+}

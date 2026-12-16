@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": {
+    "particle": "propwash:item/part/stack/aio_whoop"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        45,
+        0
+      ],
+      "translation": [
+        -0.3558,
+        1.2437,
+        -0.0882
+      ],
+      "scale": [
+        0.6192,
+        0.6192,
+        0.6192
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        10,
+        45,
+        0
+      ],
+      "translation": [
+        0.6726,
+        3.0638,
+        0.6415
+      ],
+      "scale": [
+        0.7962,
+        0.7962,
+        0.7962
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        12.5243,
+        -1.4054
+      ],
+      "scale": [
+        1.7297,
+        1.7297,
+        1.7297
+      ]
+    },
+    "gui": {
+      "rotation": [
+        50,
+        225,
+        0
+      ],
+      "translation": [
+        1.9697,
+        -2.1149,
+        0.5439
+      ],
+      "scale": [
+        3.4284,
+        3.4284,
+        3.4284
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        -0.4162,
+        -1.2297
+      ],
+      "scale": [
+        1.5135,
+        1.5135,
+        1.5135
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        -90,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        2.8108,
+        0.9514
+      ],
+      "scale": [
+        3.4595,
+        3.4595,
+        3.4595
+      ]
+    }
+  }
+}

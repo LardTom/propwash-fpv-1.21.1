@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_stack",
+  "key": {
+    "B": {
+      "item": "propwash:circuit_board"
+    },
+    "a": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "d": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "pattern": [
+    "BaB",
+    "GdG",
+    "BaB"
+  ],
+  "result": {
+    "id": "justmoreparts:stack_30_8s_100a"
+  }
+}

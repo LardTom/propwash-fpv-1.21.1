@@ -1,0 +1,19 @@
+{
+    "vertex": "propwash/screenquad",
+    "fragment": "propwash/video_feed",
+    "samplers": [
+        { "name": "InSampler" },
+        { "name": "HistorySampler" }
+    ],
+    "uniforms": [
+        { "name": "Frame", "type": "float", "count": 4, "values": [ 0.0, 0.0, 1.0, 1.0 ] },
+        { "name": "Mode", "type": "float", "count": 4, "values": [ 0.0, 1.0, 0.0, 0.0 ] },
+        { "name": "Look", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "Glitch", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "Colour", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "Sync", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "Extra", "type": "float", "count": 4, "values": [ 0.0, 0.0, 1.0, 0.0 ] },
+        { "name": "Digital", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "Area", "type": "float", "count": 4, "values": [ 0.0, 0.0, 1.0, 1.0 ] }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "vertex": "propwash/screenquad",
+    "fragment": "propwash/fpv_lens",
+    "samplers": [
+        { "name": "InSampler" }
+    ],
+    "uniforms": [
+        { "name": "Size", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
+        { "name": "Area", "type": "float", "count": 4, "values": [ 0.0, 0.0, 1.0, 1.0 ] },
+        { "name": "Lens", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
+        { "name": "Look", "type": "float", "count": 4, "values": [ 1.5, 0.0, 0.0, 0.0 ] }
+    ]
+}

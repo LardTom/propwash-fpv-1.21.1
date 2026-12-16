@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "justmoreparts:analog_lr_1600",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:analog_race_800",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:analog_whoop_25mw",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:digital_hd_pro",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:digital_low_latency",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:digital_lr",
+      "required": false
+    },
+    {
+      "id": "justmoreparts:digital_micro",
+      "required": false
+    }
+  ]
+}

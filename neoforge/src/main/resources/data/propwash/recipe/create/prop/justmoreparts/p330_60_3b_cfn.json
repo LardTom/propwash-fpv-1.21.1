@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:compacting",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "propwash:carbon_plate"
+    },
+    {
+      "item": "propwash:carbon_plate"
+    },
+    {
+      "item": "propwash:carbon_plate"
+    },
+    {
+      "item": "minecraft:black_dye"
+    },
+    {
+      "tag": "c:plates/gold"
+    }
+  ],
+  "results": [
+    {
+      "id": "justmoreparts:p330_60_3b_cfn",
+      "count": 3
+    }
+  ]
+}

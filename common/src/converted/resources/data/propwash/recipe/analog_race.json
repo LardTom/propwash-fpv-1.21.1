@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "propwash:standard_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "propwash_video",
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "A": {
+      "item": "minecraft:lightning_rod"
+    },
+    "B": {
+      "item": "propwash:circuit_board"
+    },
+    "L": {
+      "item": "propwash:copper_coil"
+    }
+  },
+  "pattern": [
+    "GA",
+    "BL"
+  ],
+  "result": {
+    "id": "propwash:analog_race"
+  }
+}

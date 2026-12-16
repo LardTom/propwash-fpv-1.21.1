@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "propwash:lipo_cell"
+    },
+    {
+      "item": "propwash:lipo_cell"
+    },
+    {
+      "item": "propwash:lipo_cell"
+    },
+    {
+      "item": "propwash:lipo_cell"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "tag": "c:nuggets/copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "propwash:b4s_650"
+    }
+  ]
+}
